@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emma Grace Photography</title>
+<meta name="description" content="Emma Grace Photography: intentional imagery for life's in-between moments. Seniors, families and couples.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='32' rx='22' ry='29' fill='%23F5F1EB' stroke='%233E2A20' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='22' fill='%233E2A20'%3EEG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<!--
+  EDIT GUIDE (search this file for "EDIT")
+  1. Photos: put your photos in the "images" folder using the file names shown on each grey box
+     (for example images/home-hero.jpg). Until a photo exists, a soft placeholder shows instead.
+  2. Prices, policies and your bio are sample text. Change them in the HTML below.
+  3. Contact form: set FORM_ENDPOINT near the bottom (a free Formspree form works on GitHub Pages)
+     and set EMAIL to your real address.
+  4. Delete the "Preview" note bar right under <body> when you're ready to launch.
+-->
+<style>
+/* VOICE  occasion: hushed, romantic, unhurried; the brand kit leads
+   IDEA   a printed heirloom album: cream paper, brown ink, an oval crest, hand-lettered script
+   PICTURE the client's own photographs, full-bleed and framed, with the white crest over the hero
+   COLOUR cream #F5F1EB ground, dark brown #3E2A20 ink and cards, greige #D6CEC4 panels, mocha #6E5546 text
+   TYPE   Cormorant (tracked capitals, italic body) + Pinyon Script for titles and small script lines
+   LAYOUT split nav around a centred crest; bands alternate full photo, paper card and two-tone splits; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#F5F1EB,#221712);--ink:light-dark(#3E2A20,#F5F1EB);--soft:light-dark(#6E5546,#D6CEC4);--greige:light-dark(#D6CEC4,#33251d);--panel:light-dark(#ECE5DC,#2b1e17);--line:light-dark(#D6CEC4,#4a382d);--strong:light-dark(#b9ab9c,#6E5546);--field:light-dark(#FFFFFF,#2b1e17);--logo:light-dark(#3E2A20,#FFFFFF);--brown:#3E2A20}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:italic 400 19px/1.6 "Cormorant",Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit}
+p{margin:0 0 1em}
+h1,h2,h3{margin:0;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.caps{font:normal 500 13px/1.7 "Cormorant",Georgia,serif;letter-spacing:.3em;text-transform:uppercase}
+.scr{font-family:"Pinyon Script","Snell Roundhand",cursive;font-style:normal;font-weight:400;line-height:1.15}
+.t1{font-size:clamp(44px,6vw,72px)}
+.t2{font-size:clamp(38px,4.6vw,56px)}
+.center{text-align:center}
+.lead{max-width:36em;margin-inline:auto;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 30px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:normal 500 13px/1 "Cormorant",Georgia,serif;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.dark .btn:hover,.over .btn:hover{background:#fff;color:var(--brown)}
+.btn.solid{background:var(--brown);border-color:var(--brown);color:#fff}
+.btn.solid:hover{background:#6E5546;border-color:#6E5546;color:#fff}
+:focus-visible{outline:2px solid #6E5546;outline-offset:3px}
+.crest{display:block;aspect-ratio:462/640;background:var(--logo);-webkit-mask:var(--crest) center/contain no-repeat;mask:var(--crest) center/contain no-repeat}
+
+/* preview note */
+.note{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;padding:8px 16px;background:var(--greige);color:var(--ink);font-size:16px;text-align:center}
+.note[hidden]{display:none}
+.note button{font:inherit;font-style:normal;background:none;border:0;border-bottom:1px solid currentColor;color:inherit;cursor:pointer;padding:4px 0;min-height:32px}
+
+/* header */
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;padding:20px max(4vw,16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:clamp(20px,2.6vw,44px)}
+.nav-r{justify-content:flex-end}
+.nav a,.mnav a{font:normal 500 13px/1 "Cormorant",Georgia,serif;letter-spacing:.3em;text-transform:uppercase;text-decoration:underline;text-decoration-color:var(--strong);text-underline-offset:7px;padding:12px 0;white-space:nowrap}
+.nav a:hover,.nav a.on,.mnav a.on{text-decoration-color:currentColor}
+.brand{display:flex;align-items:center;gap:20px;text-decoration:none}
+.brand .crest{width:46px}
+.wm{display:grid;justify-items:center;gap:7px;font-style:normal}
+.wm b{font:400 27px/1 "Cormorant",Georgia,serif;letter-spacing:.28em;margin-right:-.28em;white-space:nowrap}
+.wm small{font:500 13px/1 "Cormorant",Georgia,serif;letter-spacing:.5em;margin-right:-.5em}
+.menu{display:none;justify-self:end;min-height:44px;padding:0 4px;background:none;border:0;color:inherit;cursor:pointer}
+.mnav{display:none}
+@media(max-width:1100px){.top{grid-template-columns:minmax(0,1fr) auto}.nav{display:none}.brand{justify-self:start}.menu{display:block}.top.open .mnav{display:grid;grid-column:1/-1;gap:4px;padding-top:8px}.brand .crest{width:38px}.wm b{font-size:21px}.wm small{font-size:13px;letter-spacing:.38em;margin-right:-.38em}}
+@media(max-width:420px){.brand{gap:12px}.wm b{font-size:18px;letter-spacing:.2em;margin-right:-.2em}.wm small{letter-spacing:.3em;margin-right:-.3em}}
+
+/* photos */
+.shot{position:relative;margin:0;aspect-ratio:var(--r,4/5);overflow:hidden;background:var(--greige)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.shot.ph::after{content:"Add photo: images/" attr(data-file);position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 10px;border-radius:999px;background:rgba(62,42,32,.62);color:#fff;font:normal 500 13px/1.2 "Cormorant",Georgia,serif;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+.frame{border:1px solid var(--ink)}
+.shot[hidden]{display:none}
+
+/* pages */
+.page[hidden]{display:none}
+.page{animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){.page{animation:none}.btn{transition:none}}
+
+/* hero */
+.hero{position:relative;height:min(82vh,800px);min-height:440px}
+.hero .shot{position:absolute;inset:0;aspect-ratio:auto}
+.over{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:26px;padding:24px;color:#fff;text-align:center;background:radial-gradient(ellipse at center,rgba(34,23,18,.28),rgba(34,23,18,.08) 70%)}
+.over .crest{--logo:#fff;width:clamp(124px,15vw,190px);filter:drop-shadow(0 1px 12px rgba(0,0,0,.25))}
+.hero .caps{font-size:14px;letter-spacing:.4em;margin-right:-.4em}
+
+/* paper cards */
+.paper{background-color:var(--brown);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.10'/%3E%3C/svg%3E");color:#fff}
+.notecard{position:relative;max-width:900px;margin:0 auto}
+.notecard .paper{padding:clamp(52px,8vw,100px) clamp(28px,8vw,110px);text-align:center}
+.notecard .scr{font-size:clamp(32px,4.2vw,50px)}
+.notecard .caps{margin-top:18px;opacity:.8}
+.oval{position:absolute;width:clamp(108px,15vw,170px);left:clamp(-70px,-5vw,-20px);bottom:clamp(-80px,-6vw,-36px)}
+.oval .shot{border-radius:50%;box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--ink),0 0 0 11px var(--bg),0 0 0 12px var(--ink)}
+@media(max-width:700px){.oval{display:none}}
+
+/* collage */
+.tl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,7vw,110px);align-items:center}
+.stack{position:relative;padding-bottom:20%}
+.stack .a{width:62%}
+.stack .b{position:absolute;right:0;bottom:0;width:48%;box-shadow:0 0 0 12px var(--bg)}
+.words{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:6px;color:var(--soft)}
+.tl .scr{margin-bottom:18px}
+@media(max-width:760px){.tl{grid-template-columns:1fr}.tl .copy{text-align:center}.words{justify-items:center}}
+
+/* two-tone split */
+.split{background:linear-gradient(90deg,var(--bg) 50%,var(--panel) 50%)}
+.split .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,8vw,120px);align-items:center}
+.split .copy{text-align:center;max-width:31em;justify-self:center}
+.split .caps{margin:16px 0 26px}
+.split .shot{max-width:440px;justify-self:center;width:100%}
+@media(max-width:760px){.split{background:var(--panel)}.split .in{grid-template-columns:1fr}.split .shot{order:-1;max-width:340px}}
+
+/* specialties */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:44px}
+.tile{position:relative;display:block;text-decoration:none;color:#fff}
+.tile .over{place-content:end center;gap:12px;padding-bottom:34px;background:linear-gradient(transparent 45%,rgba(34,23,18,.55))}
+.tile .scr{font-size:clamp(36px,3.6vw,48px)}
+@media(max-width:640px){.trio{grid-template-columns:1fr}.trio .shot{aspect-ratio:16/11}}
+
+/* quote card */
+.quote{max-width:900px;margin:0 auto;padding:clamp(44px,7vw,84px) clamp(24px,7vw,96px);text-align:center}
+.quote blockquote{margin:22px 0 26px;font-size:clamp(21px,2.2vw,25px);line-height:1.55}
+.quote .scr{font-size:38px;margin:0}
+
+/* slider */
+.slider{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative}
+.slide .shot{aspect-ratio:21/9}
+.slide .over{place-content:end start;justify-items:start;text-align:left;gap:14px;padding:clamp(20px,5vw,64px);background:linear-gradient(90deg,rgba(34,23,18,.5),transparent 65%)}
+.slide .scr{font-size:clamp(44px,5.5vw,72px)}
+.ctrl{position:absolute;right:clamp(16px,4vw,56px);bottom:clamp(20px,4vw,52px);display:flex;align-items:center;gap:8px;color:#fff;font-style:normal}
+.ctrl button{width:48px;height:44px;background:none;border:0;color:#fff;cursor:pointer;font-size:24px;line-height:1}
+.ctrl span{font-size:15px;letter-spacing:.12em;min-width:44px;text-align:center}
+@media(max-width:700px){.slide .shot{aspect-ratio:4/5}.slide .over{padding-bottom:84px}.ctrl{left:16px;right:auto;bottom:18px}}
+
+/* closing */
+.closing{position:relative}
+.closing .shot{aspect-ratio:16/8}
+.closing .over{gap:22px}
+.closing .scr{font-size:clamp(44px,6vw,76px)}
+@media(max-width:700px){.closing .shot{aspect-ratio:4/5}}
+
+/* sessions */
+.banner{position:relative;overflow:hidden;padding:clamp(64px,10vw,130px) 24px;text-align:center}
+.banner .crest{--logo:#fff;position:absolute;left:50%;top:50%;width:clamp(150px,18vw,230px);transform:translate(-50%,-50%);opacity:.12}
+.banner h1{position:relative;font-size:clamp(50px,8vw,104px)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(16px,2.4vw,32px)}
+.card{text-align:center;display:grid;align-content:start;justify-items:center;gap:10px}
+.card .shot{width:100%;margin-bottom:12px}
+.card h3{font-size:31px;font-style:italic}
+.card .from{color:var(--soft)}
+.card ul{list-style:none;margin:6px 0 16px;padding:0;display:grid;gap:4px;letter-spacing:.16em}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}.card .shot{max-width:360px}}
+.quoteline{margin-top:clamp(48px,6vw,72px);padding-top:clamp(40px,5vw,56px);border-top:1px solid var(--line);text-align:center}
+.quoteline .scr{font-size:clamp(34px,4vw,46px)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin:14px 0 26px;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3.4vw,48px);margin-top:40px}
+.step{border-top:1px solid var(--ink);padding-top:22px}
+.step .scr{font-size:40px;color:var(--soft)}
+.step h3{margin:6px 0 10px}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,2.4fr);column-gap:clamp(20px,4vw,56px)}
+.faq>div{padding-block:24px;border-top:1px solid var(--line)}
+.faq .lab{border-top:0;padding-top:28px}
+.faq h3{font:normal 500 17px/1.45 "Cormorant",Georgia,serif;letter-spacing:.14em;text-transform:uppercase}
+.faq p{margin:0;color:var(--soft)}
+@media(max-width:800px){.faq{grid-template-columns:1fr}.faq .lab{display:none}.faq .lab:first-child{display:block;padding-bottom:6px}.faq>div.q{padding-bottom:4px}.faq>div.a{border-top:0;padding-top:0}}
+
+/* about */
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);text-align:center}
+.values .scr{font-size:44px;margin-bottom:8px}
+.values p{color:var(--soft)}
+.strip{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:clamp(10px,2vw,24px);align-items:end}
+@media(max-width:760px){.values{grid-template-columns:1fr}}
+@media(max-width:560px){.strip{grid-template-columns:1fr 1fr}.strip .shot:last-child{display:none}}
+
+/* portfolio */
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px 0 44px}
+.filters .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{columns:3 260px;column-gap:clamp(10px,1.6vw,20px)}
+.grid .shot{break-inside:avoid;margin-bottom:clamp(10px,1.6vw,20px)}
+
+/* journal */
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
+.post{display:grid;gap:12px;align-content:start;text-decoration:none}
+.post .caps{color:var(--soft);margin-top:6px}
+.post h2{font-size:29px;font-style:italic;line-height:1.2}
+.post p{color:var(--soft);margin:0}
+.post .more{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:860px){.posts{grid-template-columns:1fr;max-width:520px;margin-inline:auto}}
+.article{max-width:760px;margin:0 auto}
+.article h1{font-size:clamp(38px,5vw,56px);font-style:italic;line-height:1.1;margin:12px 0 30px}
+.article ul{padding-left:1.1em;margin:0 0 1.4em}
+.article li{margin-bottom:.7em}
+.back{text-decoration:none;display:inline-block;padding:10px 0}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,7vw,110px);align-items:start}
+.details{display:grid;gap:14px;margin:26px 0 34px}
+.details div{display:grid;gap:0}
+.details .caps{color:var(--soft)}
+.details a{text-underline-offset:5px}
+.contact .shot{max-width:400px}
+form{display:grid;gap:22px;padding:clamp(24px,4vw,48px);background:var(--panel)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+label{display:grid;gap:9px}
+label .caps{font-size:13px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--strong);border-radius:2px;background:var(--field);color:var(--ink);font:normal 400 18px/1.4 "Cormorant",Georgia,serif}
+textarea{min-height:150px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset:1px}
+.req{color:var(--soft)}
+#fstatus{display:none;padding:18px 20px;border:1px solid var(--ink);background:var(--bg)}
+#fstatus.show{display:block}
+#fstatus p{margin:0 0 10px}
+@media(max-width:860px){.contact{grid-template-columns:1fr}.contact .shot{display:none}}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+
+/* footer */
+.foot{padding:clamp(56px,7vw,84px) max(4vw,16px) 28px;text-align:center}
+.foot .crest{--logo:#fff;width:56px;margin:0 auto 22px}
+.foot .wm{margin-bottom:18px}
+.foot .tagline{opacity:.85}
+.social{display:flex;justify-content:center;gap:8px;margin:26px 0 34px}
+.social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.4);border-radius:50%}
+.social a:hover{background:#fff;color:var(--brown)}
+.social svg{width:18px;height:18px}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);font-style:normal;font-size:15px}
+.legal button{display:flex;align-items:center;gap:8px;min-height:44px;background:none;border:0;color:#fff;font:inherit;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+:root{--crest:url("data:image/png;base64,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")}
+</style>
+</head>
+<body>
+
+<!-- EDIT: delete this preview note when you launch -->
+<div class="note" id="note"><span>Preview: the grey boxes are where your photos go, and prices, policies and bio are sample text to replace.</span><button type="button" id="hideNote">Hide</button></div>
+
+<header class="top" id="top">
+  <nav class="nav nav-l" aria-label="Main">
+    <a class="navlink" href="#home">Home</a>
+    <a class="navlink" href="#portfolio">Portfolio</a>
+    <a class="navlink" href="#sessions">Sessions</a>
+  </nav>
+  <a class="brand" href="#home" aria-label="Emma Grace Photography, home">
+    <span class="crest" role="img" aria-label="EG crest"></span>
+    <span class="wm"><b>EMMA GRACE</b><small>PHOTOGRAPHY</small></span>
+  </a>
+  <nav class="nav nav-r" aria-label="More">
+    <a class="navlink" href="#about">About</a>
+    <a class="navlink" href="#journal">Journal</a>
+    <a class="navlink" href="#contact">Contact</a>
+  </nav>
+  <button class="menu caps" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
+  <nav class="mnav" id="mnav" aria-label="Mobile">
+    <a class="navlink" href="#home">Home</a>
+    <a class="navlink" href="#portfolio">Portfolio</a>
+    <a class="navlink" href="#sessions">Sessions</a>
+    <a class="navlink" href="#about">About</a>
+    <a class="navlink" href="#journal">Journal</a>
+    <a class="navlink" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="page" data-route="home">
+  <div class="hero">
+    <figure class="shot" data-file="home-hero.jpg" data-r="16/9" data-t="4"><img alt="Featured portrait session" fetchpriority="high"></figure>
+    <div class="over">
+      <span class="crest" role="img" aria-label="EG crest"></span>
+      <h1 class="caps">Seniors &nbsp;|&nbsp; Families &nbsp;|&nbsp; Couples</h1>
+    </div>
+  </div>
+
+  <div class="band wrap">
+    <div class="notecard">
+      <div class="paper">
+        <p class="scr">Intentional imagery for life's in-between moments.</p>
+        <p class="caps">Now booking spring &amp; fall sessions</p>
+      </div>
+      <div class="oval"><figure class="shot" data-file="home-oval.jpg" data-r="3/4" data-t="2"><img alt=""></figure></div>
+    </div>
+  </div>
+
+  <div class="band wrap" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="tl">
+      <div class="stack">
+        <figure class="shot frame a" data-file="home-collage-1.jpg" data-r="3/4" data-t="1"><img alt="Senior portrait"></figure>
+        <figure class="shot frame b" data-file="home-collage-2.jpg" data-r="2/3" data-t="3"><img alt="Couple in soft evening light"></figure>
+      </div>
+      <div class="copy">
+        <ul class="words caps"><li>Intentional</li><li>Unhurried</li><li>Timeless</li></ul>
+        <h2 class="scr t2">Timeless imagery</h2>
+        <p>My sessions are slow on purpose. We'll find beautiful light, I'll guide you into easy, natural poses, and then I'll give you room to simply be together, because the frames you'll love most are usually the ones in between.</p>
+        <p style="margin-top:28px"><a class="btn" href="#contact">Inquire here</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="split band">
+    <div class="wrap in">
+      <div class="copy">
+        <h2 class="scr t1">From Emma</h2>
+        <p class="caps">Senior, family &amp; couples photographer</p>
+        <!-- EDIT: your short intro -->
+        <p>Hi, I'm Emma, and I'm so glad you're here. I photograph seniors stepping into what's next, families in the middle of the beautiful chaos, and couples who want to remember exactly how this season feels. I want your session to feel easy and personal, and your gallery to feel like you.</p>
+        <p style="margin-top:28px"><a class="btn" href="#about">More about me</a></p>
+      </div>
+      <figure class="shot frame" data-file="home-emma.jpg" data-r="4/5" data-t="3"><img alt="Emma, the photographer"></figure>
+    </div>
+  </div>
+
+  <div class="band wrap center">
+    <p class="caps" style="color:var(--soft)">The sessions</p>
+    <h2 class="scr t2">Made for every season of life</h2>
+    <div class="trio">
+      <a class="tile" href="#sessions"><figure class="shot" data-file="home-seniors.jpg" data-r="4/5" data-t="2"><img alt="Senior session"></figure><span class="over"><span class="scr">Seniors</span><span class="caps">View sessions</span></span></a>
+      <a class="tile" href="#sessions"><figure class="shot" data-file="home-families.jpg" data-r="4/5" data-t="0"><img alt="Family session"></figure><span class="over"><span class="scr">Families</span><span class="caps">View sessions</span></span></a>
+      <a class="tile" href="#sessions"><figure class="shot" data-file="home-couples.jpg" data-r="4/5" data-t="2"><img alt="Couples session"></figure><span class="over"><span class="scr">Couples</span><span class="caps">View sessions</span></span></a>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:clamp(56px,8vw,112px)">
+    <div class="paper quote">
+      <p class="caps">Kind words</p>
+      <!-- EDIT: paste a real client review and their name -->
+      <blockquote>"A favorite review from one of your clients goes here, in their own words: a few sentences about how the session felt and how much they love their photos."</blockquote>
+      <p class="scr">Client name</p>
+    </div>
+  </div>
+
+  <div class="slider" aria-roledescription="carousel" aria-label="Featured galleries">
+    <div class="track" id="track" tabindex="0">
+      <div class="slide"><figure class="shot" data-file="slide-seniors.jpg" data-r="21/9" data-t="4"><img alt="Featured senior gallery"></figure><div class="over"><p class="caps">Featured gallery</p><h2 class="scr">Senior sessions</h2><a class="btn" href="#portfolio" data-filter="seniors">View gallery</a></div></div>
+      <div class="slide"><figure class="shot" data-file="slide-families.jpg" data-r="21/9" data-t="0"><img alt="Featured family gallery"></figure><div class="over"><p class="caps">Featured gallery</p><h2 class="scr">Family sessions</h2><a class="btn" href="#portfolio" data-filter="families">View gallery</a></div></div>
+      <div class="slide"><figure class="shot" data-file="slide-couples.jpg" data-r="21/9" data-t="4"><img alt="Featured couples gallery"></figure><div class="over"><p class="caps">Featured gallery</p><h2 class="scr">Couples sessions</h2><a class="btn" href="#portfolio" data-filter="couples">View gallery</a></div></div>
+    </div>
+    <div class="ctrl"><button type="button" id="prev" aria-label="Previous gallery">&larr;</button><span id="count">1 / 3</span><button type="button" id="next" aria-label="Next gallery">&rarr;</button></div>
+  </div>
+
+  <div class="band wrap">
+    <div class="closing">
+      <figure class="shot frame" data-file="home-closing.jpg" data-r="16/8" data-t="0"><img alt=""></figure>
+      <div class="over"><h2 class="scr">Let's create together</h2><a class="btn" href="#contact">Inquire here</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTFOLIO ============ -->
+<section class="page" data-route="portfolio" hidden>
+  <div class="band wrap center">
+    <h1 class="scr t1">The Portfolio</h1>
+    <p class="lead">A few favorite frames from senior, family and couples sessions.</p>
+    <div class="filters" role="group" aria-label="Filter portfolio">
+      <button class="btn" type="button" data-f="all" aria-pressed="true">All</button>
+      <button class="btn" type="button" data-f="seniors" aria-pressed="false">Seniors</button>
+      <button class="btn" type="button" data-f="families" aria-pressed="false">Families</button>
+      <button class="btn" type="button" data-f="couples" aria-pressed="false">Couples</button>
+    </div>
+    <div class="grid" id="pgrid">
+      <figure class="shot" data-cat="seniors" data-file="portfolio-seniors-1.jpg" data-r="4/5" data-t="1"><img alt="Senior portrait"></figure>
+      <figure class="shot" data-cat="families" data-file="portfolio-families-1.jpg" data-r="3/2" data-t="2"><img alt="Family portrait"></figure>
+      <figure class="shot" data-cat="couples" data-file="portfolio-couples-1.jpg" data-r="2/3" data-t="4"><img alt="Couple portrait"></figure>
+      <figure class="shot" data-cat="seniors" data-file="portfolio-seniors-2.jpg" data-r="3/2" data-t="3"><img alt="Senior portrait"></figure>
+      <figure class="shot" data-cat="families" data-file="portfolio-families-2.jpg" data-r="4/5" data-t="0"><img alt="Family portrait"></figure>
+      <figure class="shot" data-cat="couples" data-file="portfolio-couples-2.jpg" data-r="4/5" data-t="1"><img alt="Couple portrait"></figure>
+      <figure class="shot" data-cat="seniors" data-file="portfolio-seniors-3.jpg" data-r="2/3" data-t="2"><img alt="Senior portrait"></figure>
+      <figure class="shot" data-cat="families" data-file="portfolio-families-3.jpg" data-r="2/3" data-t="3"><img alt="Family portrait"></figure>
+      <figure class="shot" data-cat="couples" data-file="portfolio-couples-3.jpg" data-r="3/2" data-t="0"><img alt="Couple portrait"></figure>
+      <figure class="shot" data-cat="seniors" data-file="portfolio-seniors-4.jpg" data-r="4/5" data-t="4"><img alt="Senior portrait"></figure>
+      <figure class="shot" data-cat="families" data-file="portfolio-families-4.jpg" data-r="3/2" data-t="1"><img alt="Family portrait"></figure>
+      <figure class="shot" data-cat="couples" data-file="portfolio-couples-4.jpg" data-r="4/5" data-t="2"><img alt="Couple portrait"></figure>
+    </div>
+    <p style="margin-top:44px"><a class="btn" href="#contact">Book your session</a></p>
+  </div>
+</section>
+
+<!-- ============ SESSIONS ============ -->
+<section class="page" data-route="sessions" hidden>
+  <div class="wrap" style="padding-top:clamp(28px,4vw,48px)">
+    <div class="paper banner"><span class="crest" aria-hidden="true"></span><h1 class="scr">Session Collection</h1></div>
+  </div>
+  <div class="band wrap">
+    <p class="lead center" style="margin-bottom:clamp(40px,5vw,64px)">Every session includes a planning call, location ideas, gentle posing guidance and a private online gallery to download, share and print from.</p>
+    <!-- EDIT: sample prices and inclusions -->
+    <div class="cards">
+      <div class="card">
+        <figure class="shot frame" data-file="sessions-seniors.jpg" data-r="4/5" data-t="1"><img alt="Senior session"></figure>
+        <h3>Seniors</h3><p class="from">Starting from $175</p>
+        <ul class="caps"><li>60 minutes of camera time</li><li>Up to three outfits</li><li>Two nearby locations</li><li>Online gallery</li></ul>
+        <a class="btn" href="#contact" data-session="Seniors">Inquire</a>
+      </div>
+      <div class="card">
+        <figure class="shot frame" data-file="sessions-families.jpg" data-r="4/5" data-t="3"><img alt="Family session"></figure>
+        <h3>Families</h3><p class="from">Starting from $225</p>
+        <ul class="caps"><li>45 minutes of camera time</li><li>Up to six people</li><li>Extended family add-on</li><li>Online gallery</li></ul>
+        <a class="btn" href="#contact" data-session="Families">Inquire</a>
+      </div>
+      <div class="card">
+        <figure class="shot frame" data-file="sessions-couples.jpg" data-r="4/5" data-t="2"><img alt="Couples session"></figure>
+        <h3>Couples</h3><p class="from">Starting from $195</p>
+        <ul class="caps"><li>45 minutes of camera time</li><li>Engagements &amp; anniversaries</li><li>One location</li><li>Online gallery</li></ul>
+        <a class="btn" href="#contact" data-session="Couples">Inquire</a>
+      </div>
+      <div class="card">
+        <figure class="shot frame" data-file="sessions-mini.jpg" data-r="4/5" data-t="0"><img alt="Mini session"></figure>
+        <h3>Mini sessions</h3><p class="from">Starting from $95</p>
+        <ul class="caps"><li>20 minutes of camera time</li><li>Seasonal dates &amp; locations</li><li>One family or couple</li><li>Online gallery</li></ul>
+        <a class="btn" href="#contact" data-session="Mini session">Inquire</a>
+      </div>
+    </div>
+    <div class="quoteline">
+      <h2 class="scr">Message me for a quote</h2>
+      <p class="chips caps"><span>Maternity</span><span>Milestones</span><span>Proposals</span><span>Branding</span><span>Events</span></p>
+      <a class="btn" href="#contact" data-session="Something else">Inquire here</a>
+    </div>
+  </div>
+
+  <div class="band" style="background:var(--panel)">
+    <div class="wrap">
+      <h2 class="scr t2 center">How it works</h2>
+      <div class="steps">
+        <div class="step"><p class="scr">One</p><h3 class="caps">Let's talk</h3><p>Send an inquiry with your session type and a few dates that work. I'll reply within two days with availability and ideas.</p></div>
+        <div class="step"><p class="scr">Two</p><h3 class="caps">Make it official</h3><p>A short contract and retainer hold your date. Then we plan outfits, location and timing together.</p></div>
+        <div class="step"><p class="scr">Three</p><h3 class="caps">Enjoy your session</h3><p>Show up, breathe and leave the rest to me. I'll guide every pose and keep things relaxed and fun.</p></div>
+        <div class="step"><p class="scr">Four</p><h3 class="caps">Your gallery</h3><p>Your edited gallery arrives within about three weeks, ready to download, share and print.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band wrap">
+    <!-- EDIT: your policies -->
+    <div class="faq">
+      <div class="lab"><h2 class="scr t2" style="line-height:1">FAQ</h2></div><div class="q"><h3>How do I book?</h3></div><div class="a"><p>Send an inquiry through the contact page. Once we've picked a date, a signed contract and a 25% retainer make it official.</p></div>
+      <div class="lab"></div><div class="q"><h3>Do you help with posing?</h3></div><div class="a"><p>Always. I give easy prompts and gentle direction the whole time, so you never have to wonder what to do with your hands.</p></div>
+      <div class="lab"></div><div class="q"><h3>What should we wear?</h3></div><div class="a"><p>Soft, solid colors and lots of texture photograph beautifully. After you book I'll send a style guide, and you can read <a href="#guide-wear">what to wear</a> in the journal.</p></div>
+      <div class="lab"></div><div class="q"><h3>When will I receive my gallery?</h3></div><div class="a"><p>Within three weeks of your session, often with a few sneak peeks sooner.</p></div>
+      <div class="lab"></div><div class="q"><h3>Do you travel?</h3></div><div class="a"><p>Yes. Sessions within 30 miles are included; farther locations add a small travel fee.</p></div>
+      <div class="lab"></div><div class="q"><h3>What if the weather turns?</h3></div><div class="a"><p>We'll watch the forecast together and reschedule at no cost if rain or harsh weather moves in.</p></div>
+    </div>
+    <p class="center" style="margin-top:48px"><a class="btn" href="#contact">Inquire here</a></p>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="page" data-route="about" hidden>
+  <div class="split band">
+    <div class="wrap in">
+      <div class="copy">
+        <h1 class="scr t1">From Emma</h1>
+        <p class="caps">Senior, family &amp; couples photographer</p>
+        <!-- EDIT: your bio -->
+        <p>Hi, I'm Emma. I started photographing the people I love because I wanted to hold on to the ordinary moments: the half-laughs, the glances, the hands held a little tighter. That's still what I look for in every session.</p>
+        <p>I keep things unhurried and warm. We'll talk through your ideas ahead of time, choose light and a place that feel like you, and then I'll guide you gently so you can relax and be present.</p>
+        <p>Whether it's your senior year, a growing family or a season with your person, I'd be honored to tell your story.</p>
+        <p style="margin-top:28px"><a class="btn" href="#contact">Let's create together</a></p>
+      </div>
+      <figure class="shot frame" data-file="about-emma.jpg" data-r="4/5" data-t="2"><img alt="Portrait of Emma"></figure>
+    </div>
+  </div>
+  <div class="band wrap">
+    <div class="values">
+      <div><p class="scr">Intentional</p><p>Every detail is planned with you, from location to light, so the day itself feels easy.</p></div>
+      <div><p class="scr">Unhurried</p><p>Sessions move at your pace. Real moments need a little room to happen.</p></div>
+      <div><p class="scr">Timeless</p><p>Natural, true-to-life edits that will feel as beautiful in twenty years as they do today.</p></div>
+    </div>
+  </div>
+  <div class="wrap" style="padding-bottom:clamp(56px,8vw,112px)">
+    <div class="strip">
+      <figure class="shot" data-file="about-1.jpg" data-r="4/5" data-t="3"><img alt=""></figure>
+      <figure class="shot" data-file="about-2.jpg" data-r="2/3" data-t="4"><img alt=""></figure>
+      <figure class="shot" data-file="about-3.jpg" data-r="4/5" data-t="1"><img alt=""></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOURNAL ============ -->
+<section class="page" data-route="journal" hidden>
+  <div class="band wrap">
+    <div class="center" style="margin-bottom:clamp(40px,5vw,64px)">
+      <h1 class="scr t1">The Journal</h1>
+      <p class="lead">Guides and little notes to help you get ready for your session.</p>
+    </div>
+    <div class="posts">
+      <a class="post" href="#guide-wear"><figure class="shot" data-file="journal-1.jpg" data-r="4/5" data-t="0"><img alt=""></figure><p class="caps">Families</p><h2>What to wear to your family session</h2><p>How to choose colors and textures that feel like you and photograph beautifully.</p><span class="more">Read the guide</span></a>
+      <a class="post" href="#guide-seniors"><figure class="shot" data-file="journal-2.jpg" data-r="4/5" data-t="2"><img alt=""></figure><p class="caps">Seniors</p><h2>Your senior session checklist</h2><p>Everything to plan and pack so your session feels easy and fun.</p><span class="more">Read the guide</span></a>
+      <a class="post" href="#guide-light"><figure class="shot" data-file="journal-3.jpg" data-r="4/5" data-t="4"><img alt=""></figure><p class="caps">Couples</p><h2>Golden hour, explained</h2><p>Why most sessions start about ninety minutes before sunset.</p><span class="more">Read the guide</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="page" data-route="guide-wear" hidden>
+  <article class="band wrap article">
+    <a class="back caps" href="#journal">&larr; The Journal</a>
+    <p class="caps" style="color:var(--soft);margin-top:24px">Families</p>
+    <h1>What to wear to your family session</h1>
+    <figure class="shot" data-file="journal-1.jpg" data-r="3/2" data-t="0" style="margin-bottom:34px"><img alt=""></figure>
+    <p>The goal isn't matching. It's a family that looks like it belongs together, with nothing pulling attention away from faces.</p>
+    <ul>
+      <li>Start with one outfit you love, often Mom's, and pull two or three colors from it for everyone else.</li>
+      <li>Choose soft, muted tones like cream, sage, dusty blue, rust and denim, and mix in texture: knits, linen, lace, corduroy.</li>
+      <li>Skip big logos, neon and tiny busy patterns.</li>
+      <li>Think about movement. Flowy dresses and layers you can add or remove look lovely in candid moments.</li>
+      <li>Don't forget shoes, and pack a backup outfit for little ones.</li>
+    </ul>
+    <p>Not sure? Send me photos of a few options before your session and we'll decide together.</p>
+    <p style="margin-top:32px"><a class="btn" href="#contact" data-session="Families">Book a family session</a></p>
+  </article>
+</section>
+
+<section class="page" data-route="guide-seniors" hidden>
+  <article class="band wrap article">
+    <a class="back caps" href="#journal">&larr; The Journal</a>
+    <p class="caps" style="color:var(--soft);margin-top:24px">Seniors</p>
+    <h1>Your senior session checklist</h1>
+    <figure class="shot" data-file="journal-2.jpg" data-r="3/2" data-t="2" style="margin-bottom:34px"><img alt=""></figure>
+    <p>Senior photos should feel like you right now. A little planning makes the session relaxed instead of rushed.</p>
+    <ul>
+      <li>Book early. Spring and fall evenings fill up quickly.</li>
+      <li>Choose two or three outfits that range from casual to dressed up, plus one that feels completely you.</li>
+      <li>Bring something with a story: a letterman jacket, an instrument, a jersey, your first car.</li>
+      <li>Plan hair and nails a day or two before, and pack a lint roller, bobby pins and water.</li>
+      <li>Bring a friend or parent if it helps you laugh and relax.</li>
+    </ul>
+    <p style="margin-top:32px"><a class="btn" href="#contact" data-session="Seniors">Book a senior session</a></p>
+  </article>
+</section>
+
+<section class="page" data-route="guide-light" hidden>
+  <article class="band wrap article">
+    <a class="back caps" href="#journal">&larr; The Journal</a>
+    <p class="caps" style="color:var(--soft);margin-top:24px">Couples</p>
+    <h1>Golden hour, explained</h1>
+    <figure class="shot" data-file="journal-3.jpg" data-r="3/2" data-t="4" style="margin-bottom:34px"><img alt=""></figure>
+    <p>Golden hour is the last hour or so before sunset, when the sun sits low and the light turns warm and soft. It's why most outdoor sessions start about ninety minutes before sunset.</p>
+    <ul>
+      <li>Soft, low light flatters skin, glows through hair and keeps everyone from squinting.</li>
+      <li>Cloudy evenings are lovely too. Clouds act like a giant softbox.</li>
+      <li>Arrive ten minutes early so we can use every minute of the best light.</li>
+    </ul>
+    <p style="margin-top:32px"><a class="btn" href="#contact" data-session="Couples">Book a couples session</a></p>
+  </article>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="page" data-route="contact" hidden>
+  <div class="band wrap contact">
+    <div>
+      <h1 class="scr t1">Let's create together</h1>
+      <p style="color:var(--soft);margin-top:14px">Tell me a little about you and what you're dreaming up. I reply to every inquiry within two business days.</p>
+      <!-- EDIT: your email and Instagram -->
+      <div class="details">
+        <div><span class="caps">Email</span><a href="mailto:hello@emmagracephoto.com">hello@emmagracephoto.com</a></div>
+        <div><span class="caps">Instagram</span><a href="https://www.instagram.com/">@emmagracephotography</a></div>
+        <div><span class="caps">Sessions</span><span>Seniors | Families | Couples</span></div>
+      </div>
+      <figure class="shot frame" data-file="contact.jpg" data-r="4/5" data-t="3"><img alt=""></figure>
+    </div>
+    <form id="form" novalidate>
+      <div class="row2">
+        <label for="f-name"><span class="caps">Name <span class="req">*</span></span><input id="f-name" name="name" autocomplete="name" required></label>
+        <label for="f-email"><span class="caps">Email <span class="req">*</span></span><input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="row2">
+        <label for="f-phone"><span class="caps">Phone</span><input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+        <label for="f-date"><span class="caps">Preferred date</span><input id="f-date" name="date" type="date"></label>
+      </div>
+      <label for="f-type"><span class="caps">Session type <span class="req">*</span></span>
+        <select id="f-type" name="session" required>
+          <option value="">Choose one</option>
+          <option>Seniors</option><option>Families</option><option>Couples</option><option>Mini session</option><option>Something else</option>
+        </select>
+      </label>
+      <label for="f-msg"><span class="caps">Tell me about your vision <span class="req">*</span></span><textarea id="f-msg" name="message" required placeholder="Who's in the photos, places you love, the feeling you want to remember..."></textarea></label>
+      <label for="f-heard"><span class="caps">How did you find me?</span><input id="f-heard" name="heard"></label>
+      <div><button class="btn solid" type="submit" id="send">Send inquiry</button></div>
+      <div id="fstatus" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="paper foot">
+  <span class="crest" role="img" aria-label="EG crest"></span>
+  <div class="wm"><b>EMMA GRACE</b><small>PHOTOGRAPHY</small></div>
+  <p class="scr tagline" style="font-size:30px">Intentional imagery for life's in-between moments</p>
+  <!-- EDIT: your social links -->
+  <div class="social">
+    <a href="https://www.instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+    <a href="https://www.facebook.com/" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg></a>
+    <a href="https://www.pinterest.com/" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M10.6 20.5l2-8.2M10.4 9.4c.9-1.6 4.6-1.9 5.2.6.5 2.3-1.3 4.6-3.2 3.9"/></svg></a>
+    <a href="https://www.tiktok.com/" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3.5v11.2a3.3 3.3 0 1 1-3.3-3.3"/><path d="M14 3.5c.5 2.6 2.2 4.2 5 4.4"/></svg></a>
+  </div>
+  <div class="legal">
+    <span>&copy; <span id="yr">2026</span> Emma Grace Photography</span>
+    <span class="caps" style="letter-spacing:.3em">Seniors | Families | Couples</span>
+    <button type="button" id="toTop" aria-label="Back to top">Top &uarr;</button>
+  </div>
+</footer>
+
+<script>
+{
+  // EDIT: your details
+  const SITE = 'Emma Grace Photography';
+  const EMAIL = 'hello@emmagracephoto.com';
+  const FORM_ENDPOINT = ''; // e.g. 'https://formspree.io/f/abcdwxyz' — leave empty to send through the visitor's email app
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  // ---- photos: load images/<file>, show a soft brand-toned placeholder until it exists
+  const TONES = [['#8a7464', '#3e2a20'], ['#efe9e1', '#c9bdb0'], ['#c2b3a4', '#6e5546'], ['#ddd5cb', '#a08e7e'], ['#6e5546', '#221712']];
+  const LIGHT = [[.3, .25], [.72, .3], [.5, .2], [.22, .6], [.8, .7]];
+  const placeholder = (t, ratio) => {
+    const W = 1000, H = Math.round(W / ratio);
+    const [a, b] = TONES[t % TONES.length], [cx, cy] = LIGHT[t % LIGHT.length];
+    const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + W + "' height='" + H + "' viewBox='0 0 " + W + " " + H + "'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='" + a + "'/><stop offset='1' stop-color='" + b + "'/></linearGradient><radialGradient id='l' cx='" + cx + "' cy='" + cy + "' r='.75'><stop offset='0' stop-color='#fff' stop-opacity='.32'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter></defs><rect width='100%' height='100%' fill='url(#g)'/><rect width='100%' height='100%' fill='url(#l)'/><rect width='100%' height='100%' filter='url(#n)' opacity='.13'/></svg>";
+    return 'data:image/svg+xml,' + encodeURIComponent(svg);
+  };
+  $$('figure.shot').forEach((f, i) => {
+    const img = f.querySelector('img');
+    const [w, h] = (f.dataset.r || '4/5').split('/').map(Number);
+    f.style.setProperty('--r', w + '/' + h);
+    const t = f.dataset.t ? +f.dataset.t : i;
+    if (!img.hasAttribute('fetchpriority')) img.loading = 'lazy';
+    img.decoding = 'async';
+    img.addEventListener('error', () => {
+      if (f.classList.contains('ph')) return;
+      f.classList.add('ph');
+      img.src = placeholder(t, w / h);
+    }, { once: true });
+    img.src = 'images/' + f.dataset.file;
+  });
+
+  // ---- pages
+  const ROUTES = { home: '', portfolio: 'Portfolio', sessions: 'Sessions', about: 'About', journal: 'Journal', contact: 'Contact', 'guide-wear': 'What to wear', 'guide-seniors': 'Senior session checklist', 'guide-light': 'Golden hour, explained' };
+  const header = $('#top'), menuBtn = $('#menuBtn');
+  const closeMenu = () => { header.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); };
+  const show = () => {
+    let r = location.hash.slice(1);
+    if (!(r in ROUTES)) r = 'home';
+    $$('.page').forEach(p => { p.hidden = p.dataset.route !== r; });
+    const navKey = r.startsWith('guide-') ? 'journal' : r;
+    $$('.navlink').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + navKey));
+    document.title = (ROUTES[r] ? ROUTES[r] + ' | ' : '') + SITE;
+    window.scrollTo(0, 0);
+    closeMenu();
+  };
+  window.addEventListener('hashchange', show);
+  show();
+
+  menuBtn.addEventListener('click', () => {
+    const open = header.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+
+  // ---- portfolio filter
+  const filter = c => {
+    $$('.filters .btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === c)));
+    $$('#pgrid .shot').forEach(f => { f.hidden = c !== 'all' && f.dataset.cat !== c; });
+  };
+  $$('.filters .btn').forEach(b => b.addEventListener('click', () => filter(b.dataset.f)));
+
+  // ---- links that pre-fill things
+  const typeSel = $('#f-type');
+  document.addEventListener('click', e => {
+    const s = e.target.closest('[data-session]');
+    if (s) typeSel.value = s.dataset.session;
+    const f = e.target.closest('[data-filter]');
+    if (f) filter(f.dataset.filter);
+  });
+
+  // ---- featured slider
+  const track = $('#track'), count = $('#count');
+  const slides = $$('.slide', track);
+  const idx = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+  const goTo = i => {
+    const n = (i + slides.length) % slides.length;
+    track.scrollTo({ left: n * track.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  const onScroll = () => { count.textContent = (idx() + 1) + ' / ' + slides.length; };
+  track.addEventListener('scroll', onScroll, { passive: true });
+  $('#prev').addEventListener('click', () => goTo(idx() - 1));
+  $('#next').addEventListener('click', () => goTo(idx() + 1));
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(idx() + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(idx() - 1); }
+  });
+
+  // ---- contact form
+  const form = $('#form'), status = $('#fstatus'), send = $('#send');
+  const LABELS = { name: 'Name', email: 'Email', phone: 'Phone', date: 'Preferred date', session: 'Session type', message: 'Vision', heard: 'Found me through' };
+  const say = (lines, href) => {
+    status.textContent = '';
+    lines.forEach(t => { const p = document.createElement('p'); p.textContent = t; status.appendChild(p); });
+    if (href) {
+      const a = document.createElement('a');
+      a.className = 'btn'; a.href = href; a.textContent = 'Open my email app';
+      status.appendChild(a);
+      const p = document.createElement('p');
+      p.style.marginTop = '12px';
+      p.textContent = 'Or write to ' + EMAIL + ' directly.';
+      status.appendChild(p);
+    }
+    status.classList.add('show');
+  };
+  const mailto = d => {
+    const body = [...d.entries()].filter(([, v]) => String(v).trim()).map(([k, v]) => (LABELS[k] || k) + ': ' + v).join('\n');
+    return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Session inquiry from ' + d.get('name')) + '&body=' + encodeURIComponent(body);
+  };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const d = new FormData(form);
+    if (FORM_ENDPOINT) {
+      send.disabled = true;
+      try {
+        const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+        if (res.ok) {
+          form.reset();
+          say(['Thank you! Your inquiry is on its way, and I\'ll be in touch within two business days.']);
+          send.disabled = false;
+          return;
+        }
+      } catch (err) { /* fall through to email */ }
+      send.disabled = false;
+      say(['Something went wrong sending the form. You can send the same message by email instead:'], mailto(d));
+      return;
+    }
+    say(['Almost there. Your message is ready to send from your email app.'], mailto(d));
+  });
+
+  // ---- small things
+  $('#toTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  $('#yr').textContent = new Date().getFullYear();
+  const note = $('#note');
+  try { if (localStorage.getItem('eg-note') === 'hidden') note.hidden = true; } catch (err) {}
+  $('#hideNote').addEventListener('click', () => {
+    note.hidden = true;
+    try { localStorage.setItem('eg-note', 'hidden'); } catch (err) {}
+  });
+}
+</script>
+</body>
+</html>
