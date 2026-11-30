@@ -212,12 +212,14 @@ h1,h2,h3{margin:0;font-weight:400}
 .facts li:last-child{border-bottom:1px solid var(--line)}
 .facts .caps{color:var(--soft);padding-top:3px}
 .facts p{margin:0}
-/* Pet stamps (About > Fur mama) */
-.stamps{grid-column:-2/-1;display:flex;flex-wrap:wrap;gap:clamp(16px,3vw,30px);margin:14px 0 4px;padding-left:4px}
-.stamp{--r:5px;--paper:#FFFDF8;margin:0;width:clamp(96px,24vw,136px);padding:calc(2.2*var(--r)) calc(2.2*var(--r)) 0;background:radial-gradient(var(--r),#0000 98%,var(--paper)) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(var(--paper) 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r));filter:drop-shadow(0 2px 3px rgba(62,42,32,.22));transform:rotate(var(--tilt,0deg))}
-.stamp:nth-child(1){--tilt:-3deg}.stamp:nth-child(2){--tilt:2deg;margin-top:6px}.stamp:nth-child(3){--tilt:-1.5deg}
-.stamp img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;outline:1px solid rgba(62,42,32,.3);outline-offset:2px}
-.stamp figcaption{font:400 21px/1 "Pinyon Script","Cormorant",Georgia,serif;color:#3E2A20;text-align:center;padding:7px 0 calc(1.6*var(--r))}
+/* Pet stamps (About > Fur mama): small, tucked under the "Fur mama" label */
+.stamps{grid-column:1;grid-row:2;align-self:start;display:flex;gap:10px;margin:10px 0 0;padding-left:2px}
+.facts li:has(.stamps)>p{grid-row:1/span 2}
+.stamp{--r:3.5px;--paper:#FFFDF8;margin:0;width:calc((100% - 20px) / 3);max-width:64px;padding:calc(2.2*var(--r)) calc(2.2*var(--r)) 0;background:radial-gradient(var(--r),#0000 98%,var(--paper)) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(var(--paper) 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r));filter:drop-shadow(0 2px 3px rgba(62,42,32,.22));transform:rotate(var(--tilt,0deg))}
+.stamp:nth-child(1){--tilt:-3deg}.stamp:nth-child(2){--tilt:2deg;margin-top:8px}.stamp:nth-child(3){--tilt:-1.5deg}
+.stamp img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;outline:1px solid rgba(62,42,32,.3);outline-offset:1.5px}
+.stamp figcaption{font:400 14px/1 "Pinyon Script","Cormorant",Georgia,serif;color:#3E2A20;text-align:center;padding:5px 0 calc(1.6*var(--r))}
+@media (max-width:640px){.stamps{grid-row:auto}.facts li:has(.stamps)>p{grid-row:auto}}
 .outro{margin:36px auto 0;max-width:36em;text-align:center}
 @media(max-width:640px){.facts li{grid-template-columns:1fr}}
 .strip{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:clamp(10px,2vw,24px);align-items:end}
