@@ -218,6 +218,16 @@ h1,h2,h3{margin:0;font-weight:400}
 .stamp:nth-child(1){--tilt:-3deg}.stamp:nth-child(2){--tilt:2deg;margin-top:6px}.stamp:nth-child(3){--tilt:-1.5deg}
 .stamp img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;outline:1px solid rgba(62,42,32,.3);outline-offset:2px}
 .stamp figcaption{font:400 21px/1 "Pinyon Script","Cormorant",Georgia,serif;color:#3E2A20;text-align:center;padding:7px 0 calc(1.6*var(--r))}
+/* Photo stamps without captions (Traveler, Music, Dancer); --z zooms in, --o sets the zoom center */
+.stamp .ph{display:block;aspect-ratio:4/5;overflow:hidden;outline:1px solid rgba(62,42,32,.3);outline-offset:2px}
+.stamp .ph img{height:100%;aspect-ratio:auto;outline:0;transform:scale(var(--z,1));transform-origin:var(--o,50% 50%)}
+.stamp .ph:last-child{margin-bottom:calc(2.2*var(--r))}
+.stamp.wide{width:calc((clamp(96px,24vw,136px) - 4.4*var(--r))*1.5625 + 4.4*var(--r))}
+.stamp.wide .ph{aspect-ratio:5/4}
+.stamps:has(.wide){flex-wrap:nowrap}
+/* "When I'm not behind the camera" heading: shrink to stay on one line */
+.oneline{white-space:nowrap;font-size:min(clamp(24px,2.8vw,34px),calc(min(860px,100vw - 2*max(4vw,16px) - 16px) / 26.6))}
+@media (max-width:420px){.oneline{font-size:calc((100vw - 48px) / 24.2)}}
 .outro{margin:36px auto 0;max-width:36em;text-align:center}
 @media(max-width:640px){.facts li{grid-template-columns:1fr}}
 .strip{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:clamp(10px,2vw,24px);align-items:end}
@@ -549,7 +559,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
   </div>
   <div class="band wrap" style="padding-bottom:0">
     <div class="outside">
-      <h2 class="lg t2 center">When I'm not behind the camera</h2>
+      <h2 class="lg t2 center oneline">When I'm not behind the camera</h2>
       <ul class="facts">
         <li><span class="caps">Fur mama</span><p>I'm a crazy cat lady and a proud dog sister! My Siamese kitties, Winston and Oliver, are my favorite little creatures in the world, and my sweet (and spunky) Cavapoo, Matilda, keeps life entertaining. Secretly, I may have suggested her name because of a Harry Styles song ;) Don't be surprised when all three pop up in my content!</p>
           <div class="stamps" aria-label="Matilda, Oliver and Winston">
@@ -558,9 +568,27 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
             <figure class="stamp"><img src="images/IMG_1310.jpeg" alt="Winston, Emma's Siamese cat, on a pillow by the fireplace" loading="lazy" style="object-position:50% 40%"><figcaption>Winston</figcaption></figure>
           </div>
         </li>
-        <li><span class="caps">Music lover</span><p>There's always a song playing! My favorites are Taylor Swift, Harry Styles, Sabrina Carpenter and Olivia Dean, so chances are one of them is on while I'm editing your photos or driving around with my camera riding shotgun!</p></li>
-        <li><span class="caps">A Lover of All Movies</span><p>Horror, comedy, action, you name it, I'll watch it! Going to the movies is one of my favorite things to do, and it's always the perfect date night with my amazing boyfriend, Dorian!</p></li>
-        <li><span class="caps">Dancer</span><p>I dance on the PSB Dance Team, and it's been one of my favorite creative outlets throughout college!</p></li>
+        <li><span class="caps">Music lover</span><p>There's always a song playing! My favorites are Taylor Swift, Harry Styles, Sabrina Carpenter and Olivia Dean, so chances are one of them is on while I'm editing your photos or driving around with my camera riding shotgun! I love going to concerts! Combined with my love for traveling, I love following my favorite artists around the country! I recently traveled to NYC to see Harry Styles!</p>
+          <div class="stamps" aria-label="Concert photos">
+            <figure class="stamp"><span class="ph"><img src="images/IMG_8389.jpeg" alt="Outside Madison Square Garden for a Harry Styles concert" loading="lazy"></span></figure>
+            <figure class="stamp"><span class="ph"><img src="images/IMG_7362.jpeg" alt="Cuddled up with my boyfriend at an outdoor concert" loading="lazy"></span></figure>
+            <figure class="stamp"><span class="ph"><img src="images/IMG_6309.jpeg" alt="Making a heart with my hands at Taylor Swift's Eras Tour" loading="lazy" style="object-position:50% 40%;--z:1.35;--o:45% 40%"></span></figure>
+          </div>
+        </li>
+        <li><span class="caps">Traveler</span><p>I'm always down to explore new places! One of my favorite vacations was a cruise, and we explored St. Thomas in the Virgin Islands, the Bahamas and other Caribbean islands! My boyfriend, Dorian, and I plan to add many more adventures!</p>
+          <div class="stamps" aria-label="Travel photos">
+            <figure class="stamp"><span class="ph"><img src="images/IMG_2038.jpeg" alt="With my family on a cruise ship deck at sunset" loading="lazy" style="object-position:50% 60%;--z:1.4;--o:50% 42%"></span></figure>
+            <figure class="stamp"><span class="ph"><img src="images/IMG_1916.jpeg" alt="With my boyfriend on a cruise ship deck at sunset" loading="lazy" style="object-position:50% 0%;--z:1.4;--o:50% 33%"></span></figure>
+            <figure class="stamp"><span class="ph"><img src="images/IMG_1837.jpeg" alt="Hillside villas and a sailboat on turquoise Caribbean water" loading="lazy" style="object-position:50% 55%"></span></figure>
+          </div>
+        </li>
+        <li><span class="caps">Dancer</span><p>I dance on the PSB Dance Team, and it's been one of my favorite creative outlets throughout college! I've met some of my closest friends on the dance team!</p>
+          <div class="stamps" aria-label="Dance team photos">
+            <figure class="stamp"><span class="ph"><img src="images/IMG_3253-Duplicate.jpeg" alt="Posing with pom-poms in my dance team uniform" loading="lazy" style="--z:1.3;--o:52% 36%"></span></figure>
+            <figure class="stamp"><span class="ph"><img src="images/IMG_4014.jpeg" alt="Performing a routine with the PSB Dance Team" loading="lazy" style="--z:1.5;--o:52% 30%"></span></figure>
+            <figure class="stamp wide"><span class="ph"><img src="images/IMG_9141.jpeg" alt="PSB Dance Team group photo with pom-poms" loading="lazy"></span></figure>
+          </div>
+        </li>
       </ul>
     </div>
   </div>
