@@ -155,14 +155,25 @@ h1,h2,h3{margin:0;font-weight:400}
 .banner{position:relative;overflow:hidden;padding:clamp(64px,10vw,130px) 24px;text-align:center}
 .banner .crest{--logo:#fff;position:absolute;left:50%;top:50%;width:clamp(150px,18vw,230px);transform:translate(-50%,-50%);opacity:.12}
 .banner h1{position:relative;font-size:clamp(50px,8vw,104px)}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(16px,2.4vw,32px)}
-.card{text-align:center;display:grid;align-content:start;justify-items:center;gap:10px}
-.card .shot{width:100%;margin-bottom:12px}
-.card h3{font-size:31px;font-style:italic}
-.card .from{color:var(--soft)}
-.card ul{list-style:none;margin:6px 0 16px;padding:0;display:grid;gap:4px;letter-spacing:.16em}
-@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.cards{grid-template-columns:1fr}.card .shot{max-width:360px}}
+.colls{display:grid;gap:clamp(64px,8vw,112px)}
+.coll{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.coll:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.coll:nth-child(even) .shot{order:2}
+.coll .scr{font-size:clamp(42px,4.8vw,60px)}
+.coll .intro{color:var(--soft);margin:12px 0 28px;max-width:34em}
+.tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.tier{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(24px,3vw,34px) clamp(16px,2vw,26px);background:var(--panel);border:1px solid var(--line)}
+.tier>.caps{color:var(--soft);margin:0}
+.tier .price{font-size:clamp(42px,4.2vw,52px);font-style:normal;line-height:1;margin:8px 0 20px}
+.tier dl{margin:0 0 18px;width:100%}
+.tier dl div{padding:9px 0;border-top:1px solid var(--line)}
+.tier dt{font-size:11px;letter-spacing:.24em;color:var(--soft)}
+.tier dd{margin:0;line-height:1.4}
+.tier .best{font-size:17px;line-height:1.45;color:var(--soft);margin:0 0 20px}
+.tier .best .caps{display:block;font-size:11px;letter-spacing:.24em;margin-bottom:4px}
+.tier .btn{margin-top:auto}
+@media(max-width:900px){.coll,.coll:nth-child(even){grid-template-columns:1fr}.coll .shot,.coll:nth-child(even) .shot{order:0;width:100%;max-width:420px;margin-inline:auto}.cbody{text-align:center}.coll .intro{margin-inline:auto}}
+@media(max-width:540px){.tiers{grid-template-columns:1fr}}
 .quoteline{margin-top:clamp(48px,6vw,72px);padding-top:clamp(40px,5vw,56px);border-top:1px solid var(--line);text-align:center}
 .quoteline .scr{font-size:clamp(34px,4vw,46px)}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin:14px 0 26px;color:var(--soft)}
@@ -395,36 +406,78 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
   </div>
   <div class="band wrap">
     <p class="lead center" style="margin-bottom:clamp(40px,5vw,64px)">Every session includes a planning call, location ideas, gentle posing guidance and a private online gallery to download, share and print from.</p>
-    <!-- EDIT: sample prices and inclusions -->
-    <div class="cards">
-      <div class="card">
+    <!-- EDIT: sessions and prices -->
+    <div class="colls">
+      <div class="coll">
         <figure class="shot frame" data-file="sessions-seniors.jpg" data-r="4/5" data-t="1"><img alt="Senior session"></figure>
-        <h3>Seniors</h3><p class="from">Starting from $175</p>
-        <ul class="caps"><li>60 minutes of camera time</li><li>Up to three outfits</li><li>Two nearby locations</li><li>Online gallery</li></ul>
-        <a class="btn" href="#contact" data-session="Seniors">Inquire</a>
+        <div class="cbody">
+          <h2 class="scr">Senior Sessions</h2>
+          <p class="intro">Perfect for graduating high school seniors wanting to capture a pivotal time in your life! This session is meant to capture YOU and what you love, whether you want to incorporate a hobby, sport, or any other personal touch into your session.</p>
+          <div class="tiers">
+            <div class="tier">
+              <p class="caps">Half session</p><p class="price">$175</p>
+              <dl><div><dt class="caps">Session length</dt><dd>30 minutes</dd></div><div><dt class="caps">Locations</dt><dd>1 location</dd></div><div><dt class="caps">Edited images</dt><dd>25+</dd></div><div><dt class="caps">Includes</dt><dd>Download + printing rights</dd></div></dl>
+              <a class="btn" href="#contact" data-session="Seniors">Inquire</a>
+            </div>
+            <div class="tier">
+              <p class="caps">Full session</p><p class="price">$300</p>
+              <dl><div><dt class="caps">Session length</dt><dd>60 minutes</dd></div><div><dt class="caps">Locations</dt><dd>Up to 3 locations</dd></div><div><dt class="caps">Edited images</dt><dd>70+</dd></div><div><dt class="caps">Includes</dt><dd>Download + printing rights</dd></div></dl>
+              <a class="btn" href="#contact" data-session="Seniors">Inquire</a>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <figure class="shot frame" data-file="sessions-families.jpg" data-r="4/5" data-t="3"><img alt="Family session"></figure>
-        <h3>Families</h3><p class="from">Starting from $225</p>
-        <ul class="caps"><li>45 minutes of camera time</li><li>Up to six people</li><li>Extended family add-on</li><li>Online gallery</li></ul>
-        <a class="btn" href="#contact" data-session="Families">Inquire</a>
-      </div>
-      <div class="card">
+      <div class="coll">
         <figure class="shot frame" data-file="sessions-portraits.jpg" data-r="4/5" data-t="2"><img alt="Portrait session"></figure>
-        <h3>Portraits</h3><p class="from">Starting from $195</p>
-        <ul class="caps"><li>45 minutes of camera time</li><li>Individuals &amp; couples</li><li>One location</li><li>Online gallery</li></ul>
-        <a class="btn" href="#contact" data-session="Portraits">Inquire</a>
+        <div class="cbody">
+          <h2 class="scr">Portrait Sessions</h2>
+          <p class="intro">Portrait Sessions are perfect for any occasion. Whether it's a branding shoot, birthday session, updated headshots, or just for fun, this session is perfect!</p>
+          <div class="tiers">
+            <div class="tier">
+              <p class="caps">Half session</p><p class="price">$175</p>
+              <dl><div><dt class="caps">Session length</dt><dd>30 minutes</dd></div><div><dt class="caps">Locations</dt><dd>1 location</dd></div><div><dt class="caps">Outfits</dt><dd>1 outfit</dd></div><div><dt class="caps">Edited images</dt><dd>15+</dd></div></dl>
+              <p class="best"><span class="caps">Best for</span>Updated headshots, a simple birthday shoot, or a few new portraits</p>
+              <a class="btn" href="#contact" data-session="Portraits">Inquire</a>
+            </div>
+            <div class="tier">
+              <p class="caps">Full session</p><p class="price">$300</p>
+              <dl><div><dt class="caps">Session length</dt><dd>60 minutes</dd></div><div><dt class="caps">Locations</dt><dd>Up to 2 nearby locations</dd></div><div><dt class="caps">Outfits</dt><dd>2&ndash;3 outfits</dd></div><div><dt class="caps">Edited images</dt><dd>40+</dd></div></dl>
+              <p class="best"><span class="caps">Best for</span>Personal branding, multiple birthday looks, or a gallery with more variety</p>
+              <a class="btn" href="#contact" data-session="Portraits">Inquire</a>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <figure class="shot frame" data-file="sessions-mini.jpg" data-r="4/5" data-t="0"><img alt="Mini session"></figure>
-        <h3>Mini sessions</h3><p class="from">Starting from $95</p>
-        <ul class="caps"><li>20 minutes of camera time</li><li>Seasonal dates &amp; locations</li><li>One family or individual</li><li>Online gallery</li></ul>
-        <a class="btn" href="#contact" data-session="Mini session">Inquire</a>
+      <div class="coll">
+        <figure class="shot frame" data-file="sessions-families.jpg" data-r="4/5" data-t="3"><img alt="Family session"></figure>
+        <div class="cbody">
+          <h2 class="scr">Family Sessions</h2>
+          <p class="intro">From a quick update to a full gallery with time for everyone, these sessions capture your family just as you are.</p>
+          <div class="tiers">
+            <div class="tier">
+              <p class="caps">Half session</p><p class="price">$200</p>
+              <dl><div><dt class="caps">Session length</dt><dd>30 minutes</dd></div><div><dt class="caps">Location</dt><dd>1 location</dd></div><div><dt class="caps">Edited images</dt><dd>20+</dd></div></dl>
+              <p class="best"><span class="caps">Best for</span>A quick family update with a few candids</p>
+              <a class="btn" href="#contact" data-session="Families">Inquire</a>
+            </div>
+            <div class="tier">
+              <p class="caps">Full session</p><p class="price">$325</p>
+              <dl><div><dt class="caps">Session length</dt><dd>60 minutes</dd></div><div><dt class="caps">Location</dt><dd>1 location with time to explore different spots</dd></div><div><dt class="caps">Edited images</dt><dd>40+</dd></div></dl>
+              <p class="best"><span class="caps">Best for</span>A mix of posed and candid photos, with time for siblings, individual kids, and parents together</p>
+              <a class="btn" href="#contact" data-session="Families">Inquire</a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     <div class="quoteline">
+      <h2 class="scr">Mini sessions</h2>
+      <p class="caps" style="margin:10px 0 22px">Starting from $95 &nbsp;&middot;&nbsp; 20 minutes &nbsp;&middot;&nbsp; Seasonal dates &amp; locations</p>
+      <a class="btn" href="#contact" data-session="Mini session">Inquire</a>
+    </div>
+    <div class="quoteline">
       <h2 class="scr">Message me for a quote</h2>
-      <p class="chips caps"><span>Maternity</span><span>Milestones</span><span>Proposals</span><span>Branding</span><span>Events</span></p>
+      <p class="chips caps"><span>Maternity</span><span>Milestones</span><span>Proposals</span><span>Events</span></p>
       <a class="btn" href="#contact" data-session="Something else">Inquire here</a>
     </div>
   </div>
