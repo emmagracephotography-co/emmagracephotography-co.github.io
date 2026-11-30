@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emma Grace Photography</title>
-<meta name="description" content="Emma Grace Photography: intentional imagery for life's in-between moments. Portraits, seniors and families in North East, PA.">
+<meta name="description" content="Emma Grace Photography: intentional imagery for life's little moments and milestones. Portraits, seniors and families in North East, PA.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='32' rx='22' ry='29' fill='%23F5F1EB' stroke='%233E2A20' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='22' fill='%233E2A20'%3EEG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,6 +97,9 @@ h1,h2,h3{margin:0;font-weight:400}
 .over{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:26px;padding:24px;color:#fff;text-align:center;background:rgba(34,23,18,.2)}
 .over .crest{--logo:#fff;width:clamp(124px,15vw,190px);filter:drop-shadow(0 1px 12px rgba(0,0,0,.25))}
 .hero .caps{font-size:14px;letter-spacing:.4em;margin-right:-.4em}
+@media(max-width:600px){.hero .caps{font-size:min(14px,calc((100vw - 56px) / 25));letter-spacing:.25em;margin-right:-.25em;white-space:nowrap}}
+@media(max-width:400px){.legal .caps{font-size:12px;letter-spacing:.2em!important;white-space:nowrap}}
+@media(max-width:600px){.notecard .caps{font-size:12px;letter-spacing:.2em}}
 
 /* paper cards */
 .paper{background:var(--brown);color:#fff}
@@ -310,8 +313,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
   <div class="band wrap">
     <div class="notecard">
       <div class="paper">
-        <p class="scr">Intentional imagery for life's in-between moments.</p>
-        <p class="caps">Now booking spring &amp; fall sessions!</p>
+        <p class="scr">Intentional imagery for life's little moments and milestones!</p>
+        <p class="caps">Now booking 2027 sessions!</p>
       </div>
       <div class="oval"><figure class="shot" data-file="home-oval.jpg" data-r="3/4" data-t="2"><img alt=""></figure></div>
     </div>
@@ -668,7 +671,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
 <footer class="paper foot">
   <span class="crest" role="img" aria-label="EG crest"></span>
   <div class="wm"><b>EMMA GRACE</b><small>PHOTOGRAPHY</small></div>
-  <p class="scr tagline" style="font-size:30px">Intentional imagery for life's in-between moments</p>
+  <p class="scr tagline" style="font-size:30px">Intentional imagery for life's little moments and milestones!</p>
   <!-- EDIT: your social links -->
   <div class="social">
     <a href="https://www.instagram.com/emmagracephotography.co/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
