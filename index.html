@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='32' rx='22' ry='29' fill='%23F5F1EB' stroke='%233E2A20' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='22' fill='%233E2A20'%3EEG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <!--
   EDIT GUIDE (search this file for "EDIT")
   1. Photos: put your photos in the "images" folder using the file names shown on each grey box
@@ -23,14 +23,14 @@
    IDEA   a printed heirloom album: cream paper, brown ink, an oval crest, hand-lettered script
    PICTURE the client's own photographs, full-bleed and framed, with the white crest over the hero
    COLOUR cream #F5F1EB ground, dark brown #3E2A20 ink and cards, greige #D6CEC4 panels, mocha #6E5546 text
-   TYPE   Cormorant (tracked capitals, italic body) + Pinyon Script for titles and small script lines
+   TYPE   Cormorant throughout: tracked capitals for titles, upright body text
    LAYOUT split nav around a centred crest; bands alternate full photo, paper card and two-tone splits; phone stacks */
 :root{color-scheme:light dark;--bg:light-dark(#F5F1EB,#221712);--ink:light-dark(#3E2A20,#F5F1EB);--soft:light-dark(#6E5546,#D6CEC4);--greige:light-dark(#D6CEC4,#33251d);--panel:light-dark(#ECE5DC,#2b1e17);--line:light-dark(#D6CEC4,#4a382d);--strong:light-dark(#b9ab9c,#6E5546);--field:light-dark(#FFFFFF,#2b1e17);--logo:light-dark(#3E2A20,#FFFFFF);--brown:#3E2A20}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:italic 400 19px/1.6 "Cormorant",Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:normal 400 19px/1.6 "Cormorant",Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%}
 a{color:inherit}
 p{margin:0 0 1em}
@@ -38,7 +38,7 @@ h1,h2,h3{margin:0;font-weight:400}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
 .band{padding-block:clamp(56px,8vw,112px)}
 .caps{font:normal 500 13px/1.7 "Cormorant",Georgia,serif;letter-spacing:.3em;text-transform:uppercase;font-variant-numeric:lining-nums}
-.scr{font-family:"Pinyon Script","Snell Roundhand",cursive;font-style:normal;font-weight:400;line-height:1.15}
+.scr{font-family:"Cormorant",Georgia,serif;font-style:normal;font-weight:400;line-height:1.2}
 /* .lg = the EMMA GRACE wordmark: Cormorant, upright, tracked capitals. Used for every title. */
 .lg{font:normal 400 24px/1.3 "Cormorant",Georgia,serif;letter-spacing:.28em;margin-right:-.28em;text-transform:uppercase;font-variant-numeric:lining-nums}
 @media(max-width:420px){.lg{letter-spacing:.2em;margin-right:-.2em}}
@@ -106,7 +106,7 @@ h1,h2,h3{margin:0;font-weight:400}
 .notecard{position:relative;max-width:900px;margin:0 auto}
 .notecard .paper{padding:clamp(36px,6vw,72px) clamp(18px,5vw,64px);text-align:center;background:#D0CAB9 url("images/lace.webp") center/394px auto repeat;color:var(--brown)}
 .notecard .plaque{display:inline-block;max-width:100%;padding:clamp(26px,4vw,48px) clamp(16px,5vw,56px);background:#F5F1EB;border:1px solid var(--brown);box-shadow:0 0 0 6px #F5F1EB,0 0 0 7px var(--brown)}
-.notecard .scr{font-size:min(clamp(32px,4.2vw,50px),calc((80vw - 34px) / 10.8));margin:0}
+.notecard .scr{font-size:min(clamp(32px,4.2vw,50px),calc((80vw - 34px) / 12.7));margin:0}
 .notecard .scr span{display:inline-block;white-space:nowrap}
 .notecard .caps{margin:14px 0 0;text-indent:.3em;opacity:.8}
 @media(max-width:420px){.banner h1{text-indent:.2em}}
@@ -184,7 +184,7 @@ h1,h2,h3{margin:0;font-weight:400}
 .tier dd{margin:0;line-height:1.4}
 .tier .btn{margin-top:auto}
 @media(max-width:900px){.coll,.coll:nth-child(even){grid-template-columns:1fr}.coll .shot,.coll:nth-child(even) .shot{order:0;width:100%;max-width:420px;margin-inline:auto}.cbody{text-align:center}.coll .intro{margin-inline:auto}}
-@media(max-width:540px){.tiers{grid-template-columns:1fr}}
+@media(max-width:540px){.tiers{gap:10px}.tier{padding:18px 8px}.tier>.caps{font-size:11px;letter-spacing:.16em}.tier .price{font-size:34px;margin:6px 0 14px}.tier dt{font-size:9.5px;letter-spacing:.12em}.tier dd{font-size:15px}.tier .btn{min-height:40px;padding:0 12px;font-size:11px;letter-spacing:.14em}}
 .quoteline{margin-top:clamp(48px,6vw,72px);padding-top:clamp(40px,5vw,56px);border-top:1px solid var(--line);text-align:center}
 .quoteline .lg{font-size:clamp(22px,2.4vw,30px)}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin:14px 0 26px;color:var(--soft)}
@@ -441,7 +441,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
             </div>
             <div class="tier">
               <p class="caps">Full session</p><p class="price">$300</p>
-              <dl><div><dt class="caps">Session length</dt><dd>60 minutes</dd></div><div><dt class="caps">Locations</dt><dd>Up to 3 nearby locations</dd></div><div><dt class="caps">Edited images</dt><dd>70+</dd></div><div><dt class="caps">Includes</dt><dd>Download + printing rights</dd></div></dl>
+              <dl><div><dt class="caps">Session length</dt><dd>60 minutes</dd></div><div><dt class="caps">Locations</dt><dd>Up to 3 nearby locations</dd></div><div><dt class="caps">Edited images</dt><dd>60+</dd></div><div><dt class="caps">Includes</dt><dd>Download + printing rights</dd></div></dl>
               <a class="btn" href="#contact" data-session="Seniors">Book it!</a>
             </div>
           </div>
@@ -455,12 +455,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
           <div class="tiers">
             <div class="tier">
               <p class="caps">Half session</p><p class="price">$175</p>
-              <dl><div><dt class="caps">Session length</dt><dd>30 minutes</dd></div><div><dt class="caps">Locations</dt><dd>1 location</dd></div><div><dt class="caps">Outfits</dt><dd>1 outfit</dd></div><div><dt class="caps">Edited images</dt><dd>15+</dd></div></dl>
+              <dl><div><dt class="caps">Session length</dt><dd>30 minutes</dd></div><div><dt class="caps">Locations</dt><dd>1 location</dd></div><div><dt class="caps">Outfits</dt><dd>1 outfit</dd></div><div><dt class="caps">Edited images</dt><dd>25+</dd></div></dl>
               <a class="btn" href="#contact" data-session="Portraits">Book it!</a>
             </div>
             <div class="tier">
               <p class="caps">Full session</p><p class="price">$300</p>
-              <dl><div><dt class="caps">Session length</dt><dd>60 minutes</dd></div><div><dt class="caps">Locations</dt><dd>Up to 2 nearby locations</dd></div><div><dt class="caps">Outfits</dt><dd>2&ndash;3 outfits</dd></div><div><dt class="caps">Edited images</dt><dd>40+</dd></div></dl>
+              <dl><div><dt class="caps">Session length</dt><dd>60 minutes</dd></div><div><dt class="caps">Locations</dt><dd>Up to 2 nearby locations</dd></div><div><dt class="caps">Outfits</dt><dd>2&ndash;3 outfits</dd></div><div><dt class="caps">Edited images</dt><dd>60+</dd></div></dl>
               <a class="btn" href="#contact" data-session="Portraits">Book it!</a>
             </div>
           </div>
@@ -474,12 +474,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
           <div class="tiers">
             <div class="tier">
               <p class="caps">Half session</p><p class="price">$200</p>
-              <dl><div><dt class="caps">Session length</dt><dd>30 minutes</dd></div><div><dt class="caps">Location</dt><dd>1 location</dd></div><div><dt class="caps">Edited images</dt><dd>20+</dd></div></dl>
+              <dl><div><dt class="caps">Session length</dt><dd>30 minutes</dd></div><div><dt class="caps">Location</dt><dd>1 location</dd></div><div><dt class="caps">Edited images</dt><dd>25+</dd></div></dl>
               <a class="btn" href="#contact" data-session="Families">Book it!</a>
             </div>
             <div class="tier">
               <p class="caps">Full session</p><p class="price">$325</p>
-              <dl><div><dt class="caps">Session length</dt><dd>60 minutes</dd></div><div><dt class="caps">Location</dt><dd>1 location with time to explore different spots</dd></div><div><dt class="caps">Edited images</dt><dd>40+</dd></div></dl>
+              <dl><div><dt class="caps">Session length</dt><dd>60 minutes</dd></div><div><dt class="caps">Location</dt><dd>1 location with time to explore different spots</dd></div><div><dt class="caps">Edited images</dt><dd>60+</dd></div></dl>
               <a class="btn" href="#contact" data-session="Families">Book it!</a>
             </div>
           </div>
