@@ -212,6 +212,12 @@ h1,h2,h3{margin:0;font-weight:400}
 .facts li:last-child{border-bottom:1px solid var(--line)}
 .facts .caps{color:var(--soft);padding-top:3px}
 .facts p{margin:0}
+/* Pet stamps (About > Fur mama) */
+.stamps{grid-column:-2/-1;display:flex;flex-wrap:wrap;gap:clamp(16px,3vw,30px);margin:14px 0 4px;padding-left:4px}
+.stamp{--r:5px;--paper:#FFFDF8;margin:0;width:clamp(96px,24vw,136px);padding:calc(2.2*var(--r)) calc(2.2*var(--r)) 0;background:radial-gradient(var(--r),#0000 98%,var(--paper)) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(var(--paper) 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r));filter:drop-shadow(0 2px 3px rgba(62,42,32,.22));transform:rotate(var(--tilt,0deg))}
+.stamp:nth-child(1){--tilt:-3deg}.stamp:nth-child(2){--tilt:2deg;margin-top:6px}.stamp:nth-child(3){--tilt:-1.5deg}
+.stamp img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;outline:1px solid rgba(62,42,32,.3);outline-offset:2px}
+.stamp figcaption{font:400 21px/1 "Pinyon Script","Cormorant",Georgia,serif;color:#3E2A20;text-align:center;padding:7px 0 calc(1.6*var(--r))}
 .outro{margin:36px auto 0;max-width:36em;text-align:center}
 @media(max-width:640px){.facts li{grid-template-columns:1fr}}
 .strip{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:clamp(10px,2vw,24px);align-items:end}
@@ -545,7 +551,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
     <div class="outside">
       <h2 class="lg t2 center">When I'm not behind the camera</h2>
       <ul class="facts">
-        <li><span class="caps">Fur mama</span><p>I'm a crazy cat lady and a proud dog sister! My Siamese kitties, Winston and Oliver, are my favorite little creatures in the world, and my sweet (and spunky) Cavapoo, Matilda, keeps life entertaining. Secretly, I may have suggested her name because of a Harry Styles song ;) Don't be surprised when all three pop up in my content!</p></li>
+        <li><span class="caps">Fur mama</span><p>I'm a crazy cat lady and a proud dog sister! My Siamese kitties, Winston and Oliver, are my favorite little creatures in the world, and my sweet (and spunky) Cavapoo, Matilda, keeps life entertaining. Secretly, I may have suggested her name because of a Harry Styles song ;) Don't be surprised when all three pop up in my content!</p>
+          <div class="stamps" aria-label="Matilda, Oliver and Winston">
+            <figure class="stamp"><img src="images/IMG_9989.jpeg" alt="Matilda, Emma's Cavapoo, lying in the grass with a white pumpkin" loading="lazy" style="object-position:50% 40%"><figcaption>Matilda</figcaption></figure>
+            <figure class="stamp"><img src="images/IMG_0167.jpeg" alt="Oliver, Emma's Siamese cat, with bright blue eyes" loading="lazy" style="object-position:50% 30%"><figcaption>Oliver</figcaption></figure>
+            <figure class="stamp"><img src="images/IMG_1310.jpeg" alt="Winston, Emma's Siamese cat, on a pillow by the fireplace" loading="lazy" style="object-position:50% 40%"><figcaption>Winston</figcaption></figure>
+          </div>
+        </li>
         <li><span class="caps">Music lover</span><p>There's always a song playing! My favorites are Taylor Swift, Harry Styles, Sabrina Carpenter and Olivia Dean, so chances are one of them is on while I'm editing your photos or driving around with my camera riding shotgun!</p></li>
         <li><span class="caps">A Lover of All Movies</span><p>Horror, comedy, action, you name it, I'll watch it! Going to the movies is one of my favorite things to do, and it's always the perfect date night with my amazing boyfriend, Dorian!</p></li>
         <li><span class="caps">Dancer</span><p>I dance on the PSB Dance Team, and it's been one of my favorite creative outlets throughout college!</p></li>
