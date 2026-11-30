@@ -67,12 +67,15 @@ h1,h2,h3{margin:0;font-weight:400}
 .nav a:hover,.nav a.on,.mnav a.on{text-decoration-color:currentColor}
 .brand{display:flex;align-items:center;gap:20px;text-decoration:none}
 .brand .crest{width:46px}
+/* header logo: the EMMA GRACE PHOTOGRAPHY wordmark image, cropped to its lettering and tinted with --logo */
+.logo{display:block;width:clamp(220px,23vw,300px);aspect-ratio:3177/549;background:var(--logo);-webkit-mask:url("logo_wordmark_brown_transparent.png") 49.73% 54.74%/117.6% auto no-repeat;mask:url("logo_wordmark_brown_transparent.png") 49.73% 54.74%/117.6% auto no-repeat}
 .wm{display:grid;justify-items:center;gap:7px;font-style:normal}
 .wm b{font:400 27px/1 "Cormorant",Georgia,serif;letter-spacing:.28em;margin-right:-.28em;white-space:nowrap}
 .wm small{font:500 13px/1 "Cormorant",Georgia,serif;letter-spacing:.5em;margin-right:-.5em}
 .menu{display:none;justify-self:end;min-height:44px;padding:0 4px;background:none;border:0;color:inherit;cursor:pointer}
 .mnav{display:none}
 @media(max-width:1100px){.top{grid-template-columns:minmax(0,1fr) auto}.nav{display:none}.brand{justify-self:start}.menu{display:block}.top.open .mnav{display:grid;grid-column:1/-1;gap:4px;padding-top:8px}.brand .crest{width:38px}.wm b{font-size:21px}.wm small{font-size:13px;letter-spacing:.38em;margin-right:-.38em}}
+@media(max-width:1100px){.logo{width:min(240px,58vw)}}
 @media(max-width:420px){.brand{gap:12px}.wm b{font-size:18px;letter-spacing:.2em;margin-right:-.2em}.wm small{letter-spacing:.3em;margin-right:-.3em}}
 
 /* photos */
@@ -91,12 +94,12 @@ h1,h2,h3{margin:0;font-weight:400}
 /* hero */
 .hero{position:relative;height:min(82vh,800px);min-height:440px}
 .hero .shot{position:absolute;inset:0;aspect-ratio:auto}
-.over{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:26px;padding:24px;color:#fff;text-align:center;background:radial-gradient(ellipse at center,rgba(34,23,18,.28),rgba(34,23,18,.08) 70%)}
+.over{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:26px;padding:24px;color:#fff;text-align:center;background:rgba(34,23,18,.2)}
 .over .crest{--logo:#fff;width:clamp(124px,15vw,190px);filter:drop-shadow(0 1px 12px rgba(0,0,0,.25))}
 .hero .caps{font-size:14px;letter-spacing:.4em;margin-right:-.4em}
 
 /* paper cards */
-.paper{background-color:var(--brown);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.10'/%3E%3C/svg%3E");color:#fff}
+.paper{background:var(--brown);color:#fff}
 .notecard{position:relative;max-width:900px;margin:0 auto}
 .notecard .paper{padding:clamp(52px,8vw,100px) clamp(28px,8vw,110px);text-align:center}
 .notecard .scr{font-size:clamp(32px,4.2vw,50px)}
@@ -125,7 +128,7 @@ h1,h2,h3{margin:0;font-weight:400}
 /* specialties */
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:44px}
 .tile{position:relative;display:block;text-decoration:none;color:#fff}
-.tile .over{place-content:end center;gap:12px;padding-bottom:34px;background:linear-gradient(transparent 45%,rgba(34,23,18,.55))}
+.tile .over{place-content:end center;gap:12px;padding-bottom:34px;background:rgba(34,23,18,.3)}
 .tile .lg{font-size:clamp(22px,2.2vw,28px)}
 @media(max-width:640px){.trio{grid-template-columns:1fr}.trio .shot{aspect-ratio:16/11}}
 
@@ -140,7 +143,7 @@ h1,h2,h3{margin:0;font-weight:400}
 .track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:start;position:relative}
 .slide .shot{aspect-ratio:21/9}
-.slide .over{place-content:end start;justify-items:start;text-align:left;gap:14px;padding:clamp(20px,5vw,64px);background:linear-gradient(90deg,rgba(34,23,18,.5),transparent 65%)}
+.slide .over{place-content:end start;justify-items:start;text-align:left;gap:14px;padding:clamp(20px,5vw,64px);background:rgba(34,23,18,.3)}
 .slide .lg{font-size:clamp(24px,3.2vw,42px)}
 .ctrl{position:absolute;right:clamp(16px,4vw,56px);bottom:clamp(20px,4vw,52px);display:flex;align-items:center;gap:8px;color:#fff;font-style:normal}
 .ctrl button{width:48px;height:44px;background:none;border:0;color:#fff;cursor:pointer;font-size:24px;line-height:1}
@@ -266,8 +269,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
     <a class="navlink" href="#sessions">Sessions</a>
   </nav>
   <a class="brand" href="#home" aria-label="Emma Grace Photography, home">
-    <span class="crest" role="img" aria-label="EG crest"></span>
-    <span class="wm"><b>EMMA GRACE</b><small>PHOTOGRAPHY</small></span>
+    <span class="logo" aria-hidden="true"></span>
   </a>
   <nav class="nav nav-r" aria-label="More">
     <a class="navlink" href="#about">About</a>
@@ -613,8 +615,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
       <p style="color:var(--soft);margin-top:14px">Tell me a little about you and what you're dreaming up. I reply to every inquiry within two business days.</p>
       <!-- EDIT: your email and Instagram -->
       <div class="details">
-        <div><span class="caps">Email</span><a href="mailto:hello@emmagracephoto.com">hello@emmagracephoto.com</a></div>
-        <div><span class="caps">Instagram</span><a href="https://www.instagram.com/">@emmagracephotography</a></div>
+        <div><span class="caps">Email</span><a href="mailto:emmagracephoto.co@gmail.com">emmagracephoto.co@gmail.com</a></div>
+        <div><span class="caps">Instagram</span><a href="https://www.instagram.com/emmagracephotography.co/">@emmagracephotography.co</a></div>
         <div><span class="caps">Sessions</span><span>Portraits | Seniors | Families</span></div>
       </div>
       <figure class="shot frame" data-file="contact.jpg" data-r="4/5" data-t="3"><img alt=""></figure>
@@ -650,7 +652,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
   <p class="scr tagline" style="font-size:30px">Intentional imagery for life's in-between moments</p>
   <!-- EDIT: your social links -->
   <div class="social">
-    <a href="https://www.instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+    <a href="https://www.instagram.com/emmagracephotography.co/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
     <a href="https://www.facebook.com/" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg></a>
     <a href="https://www.pinterest.com/" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M10.6 20.5l2-8.2M10.4 9.4c.9-1.6 4.6-1.9 5.2.6.5 2.3-1.3 4.6-3.2 3.9"/></svg></a>
     <a href="https://www.tiktok.com/" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3.5v11.2a3.3 3.3 0 1 1-3.3-3.3"/><path d="M14 3.5c.5 2.6 2.2 4.2 5 4.4"/></svg></a>
@@ -666,19 +668,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
 {
   // EDIT: your details
   const SITE = 'Emma Grace Photography';
-  const EMAIL = 'hello@emmagracephoto.com';
+  const EMAIL = 'emmagracephoto.co@gmail.com';
   const FORM_ENDPOINT = ''; // e.g. 'https://formspree.io/f/abcdwxyz' — leave empty to send through the visitor's email app
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
   // ---- photos: load images/<file>, show a soft brand-toned placeholder until it exists
-  const TONES = [['#8a7464', '#3e2a20'], ['#efe9e1', '#c9bdb0'], ['#c2b3a4', '#6e5546'], ['#ddd5cb', '#a08e7e'], ['#6e5546', '#221712']];
-  const LIGHT = [[.3, .25], [.72, .3], [.5, .2], [.22, .6], [.8, .7]];
+  const TONES = ['#6E5546', '#E6DED4', '#A08E7E', '#D6CEC4', '#4A3529'];
   const placeholder = (t, ratio) => {
     const W = 1000, H = Math.round(W / ratio);
-    const [a, b] = TONES[t % TONES.length], [cx, cy] = LIGHT[t % LIGHT.length];
-    const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + W + "' height='" + H + "' viewBox='0 0 " + W + " " + H + "'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='" + a + "'/><stop offset='1' stop-color='" + b + "'/></linearGradient><radialGradient id='l' cx='" + cx + "' cy='" + cy + "' r='.75'><stop offset='0' stop-color='#fff' stop-opacity='.32'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter></defs><rect width='100%' height='100%' fill='url(#g)'/><rect width='100%' height='100%' fill='url(#l)'/><rect width='100%' height='100%' filter='url(#n)' opacity='.13'/></svg>";
+    const tone = TONES[t % TONES.length];
+    const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + W + "' height='" + H + "' viewBox='0 0 " + W + " " + H + "'><rect width='100%' height='100%' fill='" + tone + "'/></svg>";
     return 'data:image/svg+xml,' + encodeURIComponent(svg);
   };
   $$('figure.shot').forEach((f, i) => {
