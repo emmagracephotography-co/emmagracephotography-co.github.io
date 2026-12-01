@@ -16,7 +16,6 @@
   2. Prices, policies and your bio are sample text. Change them in the HTML below.
   3. Contact form: set FORM_ENDPOINT near the bottom (a free Formspree form works on GitHub Pages)
      and set EMAIL to your real address.
-  4. Delete the "Preview" note bar right under <body> when you're ready to launch.
 -->
 <style>
 /* VOICE  occasion: hushed, romantic, unhurried; the brand kit leads
@@ -55,10 +54,6 @@ h1,h2,h3{margin:0;font-weight:400}
 :focus-visible{outline:2px solid #6E5546;outline-offset:3px}
 .crest{display:block;aspect-ratio:462/640;background:var(--logo);-webkit-mask:var(--crest) center/contain no-repeat;mask:var(--crest) center/contain no-repeat}
 
-/* preview note */
-.note{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;padding:8px 16px;background:var(--greige);color:var(--ink);font-size:16px;text-align:center}
-.note[hidden]{display:none}
-.note button{font:inherit;font-style:normal;background:none;border:0;border-bottom:1px solid currentColor;color:inherit;cursor:pointer;padding:4px 0;min-height:32px}
 
 /* header */
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;padding:20px max(4vw,16px);border-bottom:1px solid var(--line)}
@@ -274,7 +269,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
 #fstatus{display:none;padding:18px 20px;border:1px solid var(--ink);background:var(--bg)}
 #fstatus.show{display:block}
 #fstatus p{margin:0 0 10px}
-@media(max-width:860px){.contact{grid-template-columns:1fr}.contact .shot{display:none}}
+@media(max-width:860px){.contact{grid-template-columns:1fr}.contact .shot{max-width:240px;margin-top:28px}}
 @media(max-width:520px){.row2{grid-template-columns:1fr}}
 
 /* footer */
@@ -319,9 +314,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
 </style>
 </head>
 <body>
-
-<!-- EDIT: delete this preview note when you launch -->
-<div class="note" id="note"><span>Preview: the grey boxes are where your photos go, and prices, policies and bio are sample text to replace.</span><button type="button" id="hideNote">Hide</button></div>
 
 <header class="top" id="top">
   <nav class="nav nav-l" aria-label="Main">
@@ -404,7 +396,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
     <p class="caps" style="color:var(--soft)">The sessions</p>
     <h2 class="lg t2">Made for every season of life!</h2>
     <div class="trio">
-      <a class="tile" href="#sessions"><figure class="shot" data-file="IMG_2767.jpg" data-r="4/5" data-t="2"><img style="object-position:50% 18%" alt="Senior session"></figure><span class="over"><span class="lg">Seniors</span><span class="caps">View sessions</span></span></a>
+      <a class="tile" href="#sessions"><figure class="shot" data-file="IMG_7281.jpg" data-r="4/5" data-t="2"><img style="object-position:50% 50%" alt="Senior session"></figure><span class="over"><span class="lg">Seniors</span><span class="caps">View sessions</span></span></a>
       <a class="tile" href="#sessions"><figure class="shot" data-file="IMG_1142.jpg" data-r="4/5" data-t="0"><img style="object-position:50% 50%" alt="Family session"></figure><span class="over"><span class="lg">Families</span><span class="caps">View sessions</span></span></a>
       <a class="tile" href="#sessions"><figure class="shot" data-file="IMG_4674-2.jpg" data-r="4/5" data-t="2"><img style="object-position:50% 11%" alt="Portrait session"></figure><span class="over"><span class="lg">Portraits</span><span class="caps">View sessions</span></span></a>
     </div>
@@ -677,7 +669,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
     <a class="back caps" href="#journal">&larr; The Journal</a>
     <p class="caps" style="color:var(--soft);margin-top:24px">Seniors</p>
     <h1>Your senior session checklist</h1>
-    <figure class="shot" data-file="IMG_7281.jpg" data-r="3/2" data-t="2" style="margin-bottom:34px"><img style="object-position:50% 58%" alt=""></figure>
+    <figure class="shot" data-file="IMG_7335.jpg" data-r="3/2" data-t="2" style="margin-bottom:34px"><img style="object-position:50% 39%" alt=""></figure>
     <p>Senior year is such a special chapter, and your photos should capture exactly who you are right now! With a little planning ahead of time, your session can feel relaxed, fun and full of personality.</p>
     <ul>
       <li>Book early! Summer and fall evenings fill up quickly.</li>
@@ -897,12 +889,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
   // ---- small things
   $('#toTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   $('#yr').textContent = new Date().getFullYear();
-  const note = $('#note');
-  try { if (localStorage.getItem('eg-note') === 'hidden') note.hidden = true; } catch (err) {}
-  $('#hideNote').addEventListener('click', () => {
-    note.hidden = true;
-    try { localStorage.setItem('eg-note', 'hidden'); } catch (err) {}
-  });
 }
 </script>
 </body>
