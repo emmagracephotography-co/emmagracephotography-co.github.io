@@ -304,10 +304,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
 .split .shot.gf{max-width:360px}
 .split .shot.gf-oval{max-width:320px}
 @media(min-width:761px){.tl:has(.stack .gf){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}}
-.stack:has(.gf){width:100%;padding-bottom:33%}
-.stack:has(.gf) .a{width:55%}
-.stack:has(.gf) .b{width:50%}
-.stack .c{position:absolute;top:0;right:2%;width:36%}
+/* gallery wall: tall frame on the left, square and wide stacked on the right, even gaps, edges lined up */
+.stack:has(.gf){width:100%;padding-bottom:71.3%}
+.stack:has(.gf) .shot{position:absolute;margin:0}
+.stack:has(.gf) .c{left:0;top:0;width:57.5%}
+.stack:has(.gf) .a{right:0;top:0;width:38.5%}
+.stack:has(.gf) .b{right:0;bottom:0;width:38.5%}
 .closing:has(.gf){max-width:620px;margin-inline:auto}
 .closing:has(.gf) .lg{font-size:clamp(22px,2.6vw,34px)}
 .closing .gf-ornate+.over{inset:18.44% 15.80% 18.44% 15.22%;padding:12px}
