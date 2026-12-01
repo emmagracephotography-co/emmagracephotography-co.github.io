@@ -301,18 +301,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
 .shot.gf-ornate{aspect-ratio:690/488;--gfi:url("images/frame-gold-ornate-hd.webp");--gt:18.44%;--gr:15.80%;--gb:18.44%;--gl:15.22%}
 .shot.gf-wide{aspect-ratio:488/367;--gfi:url("images/frame-gold-wide-hd.webp");--gt:14.44%;--gr:11.48%;--gb:14.44%;--gl:11.68%}
 /* where each frame sits */
-.oval:has(.gf){width:clamp(115px,14.5vw,180px);left:clamp(-90px,calc((900px - 100vw)/2 + 12px),-20px);bottom:clamp(-80px,-6vw,-40px)}
 .split .shot.gf{max-width:360px}
-.stack:has(.gf){width:76%;margin-inline:auto}
+@media(min-width:761px){.tl:has(.stack .gf){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}}
+.stack:has(.gf){width:100%;padding-bottom:33%}
+.stack:has(.gf) .a{width:55%}
+.stack:has(.gf) .b{width:50%}
+.stack .c{position:absolute;top:0;right:3%;width:32%}
 .closing:has(.gf){max-width:620px;margin-inline:auto}
 .closing:has(.gf) .lg{font-size:clamp(22px,2.6vw,34px)}
 .closing .gf-ornate+.over{inset:18.44% 15.80% 18.44% 15.22%;padding:12px}
-@media(max-width:700px){
-.closing .shot.gf-ornate{aspect-ratio:436/540;--gfi:url("images/frame-gold-tall-hd.webp");--gt:14.07%;--gr:18.35%;--gb:14.26%;--gl:17.66%}
-.closing .gf-ornate+.over{inset:14.07% 18.35% 14.26% 17.66%}
-}
-/* top banner: flower field fills the banner, centered */
-.hero .shot img{object-position:50% 50%}
+@media(max-width:700px){.closing:has(.gf) .lg{font-size:clamp(17px,5vw,24px)}.closing .gf-ornate+.over{gap:10px;padding:6px}}
+/* top banner: solid brown until the wide cover photo is ready */
+.hero .shot{background:#4A3529}
 </style>
 </head>
 <body>
@@ -350,7 +350,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
 <!-- ============ HOME ============ -->
 <section class="page" data-route="home">
   <div class="hero">
-    <figure class="shot" data-file="IMG_8840-3.jpg" data-r="7/5" data-t="4"><img alt="A field of zinnias in bloom, in black and white" fetchpriority="high"></figure>
+    <div class="shot" aria-hidden="true"></div>
     <div class="over">
       <span class="crest" role="img" aria-label="EG crest"></span>
       <h1 class="caps">Portraits &nbsp;|&nbsp; Seniors &nbsp;|&nbsp; Families</h1>
@@ -365,7 +365,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
           <p class="caps">Now booking 2027 sessions!</p>
         </div>
       </div>
-      <div class="oval"><figure class="shot gf gf-oval" data-file="IMG_4389.jpg" data-r="3/4" data-t="2"><img style="object-position:50% 50%" alt=""></figure></div>
     </div>
   </div>
 
@@ -374,6 +373,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
       <div class="stack">
         <figure class="shot gf gf-square a" data-file="IMG_2657.jpg" data-r="3/4" data-t="1"><img style="object-position:50% 34%" alt="Senior portrait"></figure>
         <figure class="shot gf gf-wide b" data-file="IMG_1023.jpg" data-r="2/3" data-t="3"><img style="object-position:50% 0%" alt="Portrait in soft evening light"></figure>
+        <figure class="shot gf gf-oval c" data-file="IMG_4816.jpg" data-r="3/4" data-t="2"><img style="object-position:100% 50%" alt="Portrait session"></figure>
       </div>
       <div class="copy">
         <ul class="words caps"><li>Genuine</li><li>Intentional</li><li>Timeless</li></ul>
@@ -402,7 +402,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
     <h2 class="lg t2">Made for every season of life!</h2>
     <div class="trio">
       <a class="tile" href="#sessions"><figure class="shot" data-file="IMG_7335.jpg" data-r="4/5" data-t="2"><img style="object-position:50% 30%" alt="Senior session"></figure><span class="over"><span class="lg">Seniors</span><span class="caps">View sessions</span></span></a>
-      <a class="tile" href="#sessions"><figure class="shot" data-file="IMG_0909.jpg" data-r="4/5" data-t="0"><img style="object-position:50% 28%" alt="Family session"></figure><span class="over"><span class="lg">Families</span><span class="caps">View sessions</span></span></a>
+      <a class="tile" href="#sessions"><figure class="shot" data-file="IMG_1142.jpg" data-r="4/5" data-t="0"><img style="object-position:50% 50%" alt="Family session"></figure><span class="over"><span class="lg">Families</span><span class="caps">View sessions</span></span></a>
       <a class="tile" href="#sessions"><figure class="shot" data-file="IMG_4674-2.jpg" data-r="4/5" data-t="2"><img style="object-position:50% 11%" alt="Portrait session"></figure><span class="over"><span class="lg">Portraits</span><span class="caps">View sessions</span></span></a>
     </div>
   </div>
@@ -419,15 +419,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
   <div class="slider" aria-roledescription="carousel" aria-label="Featured galleries">
     <div class="track" id="track" tabindex="0">
       <div class="slide"><figure class="shot" data-file="IMG_0188.jpg" data-r="21/9" data-t="4"><img style="object-position:51% 15%" alt="Featured senior gallery"></figure><div class="over"><p class="caps">Featured gallery</p><h2 class="lg">Senior sessions</h2><a class="btn" href="#portfolio" data-filter="seniors">Take a peek!</a></div></div>
-      <div class="slide"><figure class="shot" data-file="IMG_0896.jpg" data-r="21/9" data-t="0"><img style="object-position:62% 22%" alt="Featured family gallery"></figure><div class="over"><p class="caps">Featured gallery</p><h2 class="lg">Family sessions</h2><a class="btn" href="#portfolio" data-filter="families">Take a peek!</a></div></div>
-      <div class="slide"><figure class="shot" data-file="IMG_4422.jpg" data-r="21/9" data-t="4"><img style="object-position:48% 15%" alt="Featured portrait gallery"></figure><div class="over"><p class="caps">Featured gallery</p><h2 class="lg">Portrait sessions</h2><a class="btn" href="#portfolio" data-filter="portraits">Take a peek!</a></div></div>
+      <div class="slide"><figure class="shot" data-file="IMG_0602.jpg" data-r="21/9" data-t="0"><img style="object-position:43% 15%" alt="Featured family gallery"></figure><div class="over"><p class="caps">Featured gallery</p><h2 class="lg">Family sessions</h2><a class="btn" href="#portfolio" data-filter="families">Take a peek!</a></div></div>
+      <div class="slide"><figure class="shot" data-file="IMG_0471.jpg" data-r="21/9" data-t="4"><img style="object-position:48% 5%" alt="Featured portrait gallery"></figure><div class="over"><p class="caps">Featured gallery</p><h2 class="lg">Portrait sessions</h2><a class="btn" href="#portfolio" data-filter="portraits">Take a peek!</a></div></div>
     </div>
     <div class="ctrl"><button type="button" id="prev" aria-label="Previous gallery">&larr;</button><span id="count">1 / 3</span><button type="button" id="next" aria-label="Next gallery">&rarr;</button></div>
   </div>
 
   <div class="band wrap">
     <div class="closing">
-      <figure class="shot gf gf-ornate" data-file="IMG_1142.jpg" data-r="16/8" data-t="0"><img style="object-position:50% 61%" alt=""></figure>
+      <figure class="shot gf gf-ornate" data-file="IMG_5571.jpg" data-r="16/8" data-t="0"><img style="object-position:50% 15%" alt="Two hands reaching out to each other"></figure>
       <div class="over"><h2 class="lg">Let's create together!</h2><a class="btn" href="#contact">Let's chat!</a></div>
     </div>
   </div>
@@ -491,7 +491,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
         </div>
       </div>
       <div class="coll">
-        <figure class="shot frame" data-file="IMG_0471.jpg" data-r="4/5" data-t="2"><img style="object-position:50% 5%" alt="Portrait session"></figure>
+        <figure class="shot frame" data-file="IMG_4422.jpg" data-r="4/5" data-t="2"><img style="object-position:50% 50%" alt="Portrait session"></figure>
         <div class="cbody">
           <h2 class="lg">Portrait Sessions</h2>
           <p class="intro">Portrait Sessions are perfect for any occasion, whether it's a branding shoot, a birthday celebration, updated headshots, or just for fun! Choose a Keepsake session for fresh headshots, a simple birthday shoot or a few new portraits, or go all in with an Heirloom session for personal branding, multiple birthday looks or a gallery packed with variety!</p>
@@ -510,7 +510,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
         </div>
       </div>
       <div class="coll">
-        <figure class="shot frame" data-file="IMG_0602-Duplicate.jpg" data-r="4/5" data-t="3"><img style="object-position:50% 15%" alt="Family session"></figure>
+        <figure class="shot frame" data-file="IMG_0896.jpg" data-r="4/5" data-t="3"><img style="object-position:50% 30%" alt="Family session"></figure>
         <div class="cbody">
           <h2 class="lg">Family Sessions</h2>
           <p class="intro">These sessions capture your family just as you are, snuggles, giggles and all! A Keepsake session is perfect for a quick family update with a few candids, and an Heirloom session gives you a mix of posed and candid photos, with time for siblings, individual kids, and parents together!</p>
@@ -643,7 +643,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
     <div class="posts">
       <a class="post" href="#guide-wear"><figure class="shot" data-file="IMG_0954.jpg" data-r="4/5" data-t="0"><img style="object-position:50% 8%" alt=""></figure><p class="caps">Families</p><h2>What to wear to your family session</h2><p>How to choose colors and textures that feel like you and photograph beautifully!</p><span class="more">Read the guide</span></a>
       <a class="post" href="#guide-seniors"><figure class="shot" data-file="IMG_4168.jpg" data-r="4/5" data-t="2"><img style="object-position:50% 50%" alt=""></figure><p class="caps">Seniors</p><h2>Your senior session checklist</h2><p>Everything to plan and pack so your session feels easy and fun!</p><span class="more">Read the guide</span></a>
-      <a class="post" href="#guide-light"><figure class="shot" data-file="IMG_5738-2.jpg" data-r="4/5" data-t="4"><img style="object-position:50% 50%" alt=""></figure><p class="caps">Portraits</p><h2>Golden hour, explained</h2><p>Why most sessions start about ninety minutes before sunset, and why you'll love it!</p><span class="more">Read the guide</span></a>
+      <a class="post" href="#guide-light"><figure class="shot" data-file="IMG_5931.jpg" data-r="4/5" data-t="4"><img style="object-position:50% 30%" alt=""></figure><p class="caps">Portraits</p><h2>Golden hour, explained</h2><p>Why most sessions start about ninety minutes before sunset, and why you'll love it!</p><span class="more">Read the guide</span></a>
     </div>
   </div>
 </section>
@@ -691,7 +691,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
     <a class="back caps" href="#journal">&larr; The Journal</a>
     <p class="caps" style="color:var(--soft);margin-top:24px">Portraits</p>
     <h1>Golden hour, explained</h1>
-    <figure class="shot" data-file="IMG_5738-2.jpg" data-r="3/2" data-t="4" style="margin-bottom:34px"><img style="object-position:50% 35%" alt=""></figure>
+    <figure class="shot" data-file="IMG_5931.jpg" data-r="3/2" data-t="4" style="margin-bottom:34px"><img style="object-position:50% 34%" alt=""></figure>
     <p>Golden hour is the last hour or so before sunset, when the sun sits low and the light turns warm, soft and glowy! It's why most outdoor sessions start about ninety minutes before sunset.</p>
     <ul>
       <li>Soft, low light flatters skin, glows through hair and keeps everyone from squinting.</li>
