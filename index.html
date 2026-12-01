@@ -294,19 +294,19 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
 .shot.gf::before{content:"";position:absolute;inset:0;z-index:1;background:var(--gfi) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 6px 12px rgba(62,42,32,.28))}
 .shot.gf img{inset:auto;top:var(--gt);left:var(--gl);width:calc(100% - var(--gl) - var(--gr));height:calc(100% - var(--gt) - var(--gb))}
 .shot.gf.ph::after{z-index:2;left:calc(var(--gl) + 8px);bottom:calc(var(--gb) + 8px);max-width:calc(100% - var(--gl) - var(--gr) - 16px)}
-.shot.gf-tall{aspect-ratio:436/540;--gfi:url("images/frame-gold-tall.webp");--gt:14.07%;--gr:18.35%;--gb:14.26%;--gl:17.66%}
-.shot.gf-oval{aspect-ratio:510/751;--gfi:url("images/frame-gold-oval.webp");--gt:19.17%;--gr:16.67%;--gb:15.71%;--gl:16.08%}
+.shot.gf-tall{aspect-ratio:436/540;--gfi:url("images/frame-gold-tall-hd.webp");--gt:14.07%;--gr:18.35%;--gb:14.26%;--gl:17.66%}
+.shot.gf-oval{aspect-ratio:510/751;--gfi:url("images/frame-gold-oval-hd.webp");--gt:19.17%;--gr:16.67%;--gb:15.71%;--gl:16.08%}
 .shot.gf-oval img{border-radius:50%}
-.shot.gf-square{aspect-ratio:1/1;--gfi:url("images/frame-gold-square.webp");--gt:11.33%;--gr:12.75%;--gb:11.50%;--gl:13.58%}
-.shot.gf-ornate{aspect-ratio:690/488;--gfi:url("images/frame-gold-ornate.webp");--gt:18.44%;--gr:15.80%;--gb:18.44%;--gl:15.22%}
-.shot.gf-wide{aspect-ratio:488/367;--gfi:url("images/frame-gold-wide.webp");--gt:14.44%;--gr:11.48%;--gb:14.44%;--gl:11.68%}
+.shot.gf-square{aspect-ratio:1/1;--gfi:url("images/frame-gold-square-hd.webp");--gt:11.33%;--gr:12.75%;--gb:11.50%;--gl:13.58%}
+.shot.gf-ornate{aspect-ratio:690/488;--gfi:url("images/frame-gold-ornate-hd.webp");--gt:18.44%;--gr:15.80%;--gb:18.44%;--gl:15.22%}
+.shot.gf-wide{aspect-ratio:488/367;--gfi:url("images/frame-gold-wide-hd.webp");--gt:14.44%;--gr:11.48%;--gb:14.44%;--gl:11.68%}
 /* where each frame sits */
 .oval:has(.gf){width:clamp(140px,19vw,240px);left:clamp(-110px,calc((900px - 100vw)/2 + 12px),-20px);bottom:clamp(-100px,-7.5vw,-46px)}
 .split .shot.gf{max-width:480px}
 .closing:has(.gf){max-width:820px;margin-inline:auto}
 .closing .gf-ornate+.over{inset:18.44% 15.80% 18.44% 15.22%;padding:12px}
 @media(max-width:700px){
-.closing .shot.gf-ornate{aspect-ratio:436/540;--gfi:url("images/frame-gold-tall.webp");--gt:14.07%;--gr:18.35%;--gb:14.26%;--gl:17.66%}
+.closing .shot.gf-ornate{aspect-ratio:436/540;--gfi:url("images/frame-gold-tall-hd.webp");--gt:14.07%;--gr:18.35%;--gb:14.26%;--gl:17.66%}
 .closing .gf-ornate+.over{inset:14.07% 18.35% 14.26% 17.66%}
 }
 </style>
