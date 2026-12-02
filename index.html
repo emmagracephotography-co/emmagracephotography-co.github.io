@@ -217,18 +217,16 @@ h1,h2,h3{margin:0;font-weight:400}
 .facts li:last-child{border-bottom:1px solid var(--line)}
 .facts .caps{color:var(--soft);padding-top:3px}
 .facts p{margin:0}
-/* Pet stamps (About > Fur mama) */
-.stamps{grid-column:-2/-1;display:flex;flex-wrap:wrap;gap:clamp(16px,3vw,30px);margin:14px 0 4px;padding-left:4px}
-.stamp{--r:5px;--paper:#FFFDF8;margin:0;width:clamp(96px,24vw,136px);padding:calc(2.2*var(--r)) calc(2.2*var(--r)) 0;background:radial-gradient(var(--r),#0000 98%,var(--paper)) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(var(--paper) 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r));filter:drop-shadow(0 2px 3px rgba(62,42,32,.22));transform:rotate(var(--tilt,0deg))}
-.stamp:nth-child(1){--tilt:-3deg}.stamp:nth-child(2){--tilt:2deg;margin-top:6px}.stamp:nth-child(3){--tilt:-1.5deg}
-.stamp img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;outline:1px solid rgba(62,42,32,.3);outline-offset:2px}
-.stamp figcaption{font:400 21px/1 "Pinyon Script","Cormorant",Georgia,serif;color:#3E2A20;text-align:center;padding:7px 0 calc(1.6*var(--r))}
-/* Photo stamps without captions (Traveler, Music, Dancer); --z zooms in, --o sets the zoom center */
-.stamp .ph{display:block;aspect-ratio:4/5;overflow:hidden;outline:1px solid rgba(62,42,32,.3);outline-offset:2px}
-.stamp .ph img{height:100%;aspect-ratio:auto;outline:0;transform:scale(var(--z,1));transform-origin:var(--o,50% 50%)}
-.stamp .ph:last-child{margin-bottom:calc(2.2*var(--r))}
-.stamp.wide{width:calc((clamp(96px,24vw,136px) - 4.4*var(--r))*1.5625 + 4.4*var(--r))}
-.stamp.wide .ph{aspect-ratio:5/4}
+/* About page photo stamps: hung in the same gold frames as the home page (tall frame; .wide uses the square frame, whose window is landscape) */
+.stamps{grid-column:-2/-1;display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(14px,2.6vw,26px);margin:18px 0 6px}
+.stamp{--w:clamp(96px,24vw,136px);--gfi:url("images/frame-eg-tall.webp");--gt:8.78%;--gr:5.11%;--gb:8.81%;--gl:5.11%;position:relative;margin:0;width:var(--w);aspect-ratio:436/540;isolation:isolate}
+.stamp::before{content:"";position:absolute;inset:0;z-index:1;background:var(--gfi) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(62,42,32,.3))}
+/* .ph is the photo window inside the frame; --z zooms the photo in, --o sets the zoom center */
+.stamp .ph{position:absolute;top:var(--gt);left:var(--gl);width:calc(100% - var(--gl) - var(--gr));height:calc(100% - var(--gt) - var(--gb));overflow:hidden;background:var(--greige)}
+.stamp .ph img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transform-origin:var(--o,50% 50%)}
+.stamp figcaption{position:absolute;top:100%;left:-12px;right:-12px;padding-top:2px;font:400 21px/1.1 "Pinyon Script","Cormorant",Georgia,serif;color:var(--ink);text-align:center}
+.stamps:has(figcaption){margin-bottom:34px}
+.stamp.wide{width:calc(var(--w)*1.2385);aspect-ratio:1/1;--gfi:url("images/frame-eg-square.webp");--gt:13.98%;--gr:6.59%;--gb:14.03%;--gl:6.59%}
 .stamps:has(.wide){flex-wrap:nowrap}
 /* "When I'm not behind the camera" heading: shrink to stay on one line */
 .oneline{white-space:nowrap;font-size:min(clamp(24px,2.8vw,34px),calc(min(860px,100vw - 2*max(4vw,16px) - 16px) / 26.6))}
@@ -421,9 +419,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
       <p class="caps">Kind words</p>
       <!-- EDIT: client review and their name -->
       <blockquote>
-        <p>“Emma did my daughter Ava’s Senior photo session a few weeks back. We chose 4 locations. One was her high school football field, a local park, and a scenic bridge where many pictures are taken here in Jamestown, NY. I have not lived here my entire life, and Emma has been here many times, but not used to where all of the scenery is, found beauty in the different locations chosen and was able to get so many beautiful pictures, angles and shots!</p>
-        <p>Ava is involved in many activities as well. I think that Emma was really able to capture that side of her personality. She was able to get over 600 pictures and she was able to narrow them down for us and as a result, we were able to have a beautiful portfolio of pictures to choose from.</p>
-        <p>We could not have been more pleased! Thank you, Emma! I will be recommending you to all of my friends looking for a photographer!&nbsp;&#9829;&#xFE0E;”</p>
+        <p>“Emma photographed my daughter Ava’s senior session a few weeks ago. We chose three locations: her high school football field, a local park and a scenic bridge here in Jamestown, NY, where so many pictures are taken. I haven’t lived here my whole life, and while Emma has visited many times, she wasn’t familiar with all of the local scenery. Even so, she found beauty in every location we chose and captured so many gorgeous pictures, angles and shots!</p>
+        <p>Ava is involved in so many activities, and Emma really captured that side of her personality. She delivered a beautiful gallery for us to choose from.</p>
+        <p>We couldn’t have been more pleased! Thank you, Emma! I’ll be recommending you to all of my friends looking for a photographer!&nbsp;&#9829;&#xFE0E;”</p>
       </blockquote>
       <p class="scr">Beth Lanphere</p>
       <p class="caps" style="margin:10px 0 0;opacity:.75">Ava’s senior session</p>
@@ -604,9 +602,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
       <ul class="facts">
         <li><span class="caps">Fur mama</span><p>I'm a crazy cat lady and a proud dog sister! My Siamese kitties, Winston and Oliver, are my favorite little creatures in the world, and my sweet (and spunky) Cavapoo, Matilda, keeps life entertaining. Secretly, I may have suggested her name because of a Harry Styles song ;) Don't be surprised when all three pop up in my content!</p>
           <div class="stamps" aria-label="Matilda, Oliver and Winston">
-            <figure class="stamp"><img src="images/IMG_9989.jpeg" alt="Matilda, Emma's Cavapoo, lying in the grass with a white pumpkin" loading="lazy" style="object-position:50% 40%"><figcaption>Matilda</figcaption></figure>
-            <figure class="stamp"><img src="images/IMG_0167.jpeg" alt="Oliver, Emma's Siamese cat, with bright blue eyes" loading="lazy" style="object-position:50% 30%"><figcaption>Oliver</figcaption></figure>
-            <figure class="stamp"><img src="images/IMG_1310.jpeg" alt="Winston, Emma's Siamese cat, on a pillow by the fireplace" loading="lazy" style="object-position:50% 40%"><figcaption>Winston</figcaption></figure>
+            <figure class="stamp"><span class="ph"><img src="images/IMG_9989.jpeg" alt="Matilda, Emma's Cavapoo, lying in the grass with a white pumpkin" loading="lazy" style="object-position:50% 40%"></span><figcaption>Matilda</figcaption></figure>
+            <figure class="stamp"><span class="ph"><img src="images/IMG_0167.jpeg" alt="Oliver, Emma's Siamese cat, with bright blue eyes" loading="lazy" style="object-position:50% 30%"></span><figcaption>Oliver</figcaption></figure>
+            <figure class="stamp"><span class="ph"><img src="images/IMG_1310.jpeg" alt="Winston, Emma's Siamese cat, on a pillow by the fireplace" loading="lazy" style="object-position:50% 40%"></span><figcaption>Winston</figcaption></figure>
           </div>
         </li>
         <li><span class="caps">Music lover</span><p>There's always a song playing! My favorites are Taylor Swift, Harry Styles, Sabrina Carpenter and Olivia Dean, so chances are one of them is on while I'm editing your photos or driving around with my camera riding shotgun. Concerts are my happy place, and I love pairing them with travel to follow my favorite artists around the country. Most recently, I made the trip to New York City to see Harry Styles at Madison Square Garden!</p>
@@ -908,7 +906,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
   // ---- scroll reveal: photos fade up as they scroll into view (waits for the photo to load)
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const groups = '.tile, .slider, .closing';
-    const targets = $$(groups + ', .page figure.shot').filter(el => el.matches(groups) || !el.closest('.tile, .slide, .closing'));
+    const targets = $$(groups + ', .page figure.shot, .stamp').filter(el => el.matches(groups) || !el.closest('.tile, .slide, .closing'));
     const reveal = el => {
       const img = el.querySelector('img');
       let done = false;
