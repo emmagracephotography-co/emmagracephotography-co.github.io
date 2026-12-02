@@ -147,6 +147,15 @@ h1,h2,h3{margin:0;font-weight:400}
 .quote.lace{max-width:720px;padding:clamp(18px,3.4vw,40px);background:#D0CAB9 url("images/lace.webp") center/394px auto repeat;color:var(--brown)}
 .quote .plaque{padding:clamp(24px,3.6vw,44px) clamp(16px,3.6vw,48px);background:#F5F1EB;border:1px solid var(--brown);box-shadow:0 0 0 6px #F5F1EB,0 0 0 7px var(--brown)}
 .quote .scr{font-size:32px;margin:0}
+/* wider screens: a landscape card, with "Kind words" and the name on the left and the review on the right */
+@media(min-width:761px){
+  .quote.lace{max-width:1000px}
+  .quote .plaque{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);grid-template-rows:1fr auto auto auto 1fr;grid-template-areas:". q" "k q" "n q" "w q" ". q";align-items:center;padding:clamp(28px,3.4vw,44px) clamp(24px,3.4vw,48px)}
+  .quote .plaque>.caps:first-child{grid-area:k;margin:0}
+  .quote .plaque>.scr{grid-area:n;margin:10px 0 0;font-size:clamp(24px,2.6vw,32px);white-space:nowrap}
+  .quote .plaque>.caps:last-child{grid-area:w}
+  .quote blockquote{grid-area:q;margin:0 0 0 clamp(24px,3vw,44px);padding-left:clamp(24px,3vw,44px);border-left:1px solid var(--strong);text-align:left;font-size:clamp(17px,1.35vw,19px)}
+}
 
 /* slider */
 .slider{position:relative}
