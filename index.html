@@ -900,8 +900,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
         if (k === 'email' || k.startsWith('_')) out.append(k, v);
         else if (String(v).trim()) out.append(LABELS[k] || k, v);
       }
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), 30000); // don't leave anyone stuck on "Sending..."
       try {
-        const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: out, headers: { Accept: 'application/json' } });
+        const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: out, headers: { Accept: 'application/json' }, signal: stop.signal });
         const reply = await res.json().catch(() => ({}));
         if (res.ok && String(reply.success) === 'true') {
           form.reset();
@@ -910,7 +912,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
           send.textContent = sendLabel;
           return;
         }
-      } catch (err) { /* fall through to email */ }
+      } catch (err) { /* fall through to email */ } finally { clearTimeout(timer); }
       send.disabled = false;
       send.textContent = sendLabel;
       say(['Something went wrong sending the form. You can send the same message by email instead:'], mailto(d));
