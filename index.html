@@ -14,8 +14,8 @@
   1. Photos: put your photos in the "images" folder using the file names shown on each grey box
      (for example images/home-hero.jpg). Until a photo exists, a soft placeholder shows instead.
   2. Prices, policies and your bio are sample text. Change them in the HTML below.
-  3. Contact form: set FORM_ENDPOINT near the bottom (a free Formspree form works on GitHub Pages)
-     and set EMAIL to your real address.
+  3. Contact form: inquiries are emailed straight to EMAIL (near the bottom) through FormSubmit, a free
+     form-to-email service. The very first inquiry makes FormSubmit email you an "Activate Form" link; click it once.
 -->
 <style>
 /* VOICE  occasion: hushed, romantic, unhurried; the brand kit leads
@@ -746,6 +746,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
       </label>
       <label for="f-msg"><span class="caps">Tell me all about your vision! <span class="req">*</span></span><textarea id="f-msg" name="message" required placeholder="Who's in the photos, places you love, the feeling you want to remember..."></textarea></label>
       <label for="f-heard"><span class="caps">How did you find me?</span><input id="f-heard" name="heard"></label>
+      <!-- spam trap: real people never see or fill this -->
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
       <div><button class="btn solid" type="submit" id="send">Send it my way!</button></div>
       <div id="fstatus" role="status" aria-live="polite"></div>
     </form>
@@ -777,7 +779,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
   // EDIT: your details
   const SITE = 'Emma Grace Photography';
   const EMAIL = 'emmagracephoto.co@gmail.com';
-  const FORM_ENDPOINT = ''; // e.g. 'https://formspree.io/f/abcdwxyz' — leave empty to send through the visitor's email app
+  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL; // FormSubmit emails each inquiry to EMAIL; set to '' to use the visitor's email app instead
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -878,7 +880,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
     status.classList.add('show');
   };
   const mailto = d => {
-    const body = [...d.entries()].filter(([, v]) => String(v).trim()).map(([k, v]) => (LABELS[k] || k) + ': ' + v).join('\n');
+    const body = [...d.entries()].filter(([k, v]) => !k.startsWith('_') && String(v).trim()).map(([k, v]) => (LABELS[k] || k) + ': ' + v).join('\n');
     return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Session inquiry from ' + d.get('name')) + '&body=' + encodeURIComponent(body);
   };
   form.addEventListener('submit', async e => {
@@ -887,16 +889,30 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
     const d = new FormData(form);
     if (FORM_ENDPOINT) {
       send.disabled = true;
+      const sendLabel = send.textContent;
+      send.textContent = 'Sending...';
+      // email layout: readable labels, the inquirer's address as Reply-To, a clear subject line
+      const out = new URLSearchParams();
+      out.append('_subject', 'New session inquiry from ' + d.get('name'));
+      out.append('_template', 'table');
+      out.append('_replyto', d.get('email'));
+      for (const [k, v] of d.entries()) {
+        if (k === 'email' || k.startsWith('_')) out.append(k, v);
+        else if (String(v).trim()) out.append(LABELS[k] || k, v);
+      }
       try {
-        const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
-        if (res.ok) {
+        const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: out, headers: { Accept: 'application/json' } });
+        const reply = await res.json().catch(() => ({}));
+        if (res.ok && String(reply.success) === 'true') {
           form.reset();
           say(['Thank you so much! Your inquiry is on its way, and I\'ll be in touch within two business days. Talk soon!']);
           send.disabled = false;
+          send.textContent = sendLabel;
           return;
         }
       } catch (err) { /* fall through to email */ }
       send.disabled = false;
+      send.textContent = sendLabel;
       say(['Something went wrong sending the form. You can send the same message by email instead:'], mailto(d));
       return;
     }
