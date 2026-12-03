@@ -722,11 +722,30 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
       <p class="lead">Guides and little notes to help you get excited and ready for your session!</p>
     </div>
     <div class="posts">
+      <a class="post" href="#guide-expect"><figure class="shot" data-file="IMG_5932.jpg" data-r="4/5" data-t="4"><img style="object-position:50% 30%" alt="Emma smiling with her camera at golden hour"></figure><p class="caps">All sessions</p><h2>What to expect during your session</h2><p>From booking to your finished gallery, here's how your session will go!</p><span class="more">Read the guide</span></a>
       <a class="post" href="#guide-wear"><figure class="shot" data-file="IMG_0954.jpg" data-r="4/5" data-t="0"><img style="object-position:50% 8%" alt=""></figure><p class="caps">Families</p><h2>What to wear to your family session</h2><p>How to choose colors and textures that feel like you and photograph beautifully!</p><span class="more">Read the guide</span></a>
       <a class="post" href="#guide-seniors"><figure class="shot" data-file="IMG_4168.jpg" data-r="4/5" data-t="2"><img style="object-position:50% 50%" alt=""></figure><p class="caps">Seniors</p><h2>Your senior session checklist</h2><p>Everything to plan and pack so your session feels easy and fun!</p><span class="more">Read the guide</span></a>
       <a class="post" href="#guide-light"><figure class="shot" data-file="IMG_7213.jpg" data-r="4/5" data-t="4"><img style="object-position:50% 30%" alt="Senior in a maroon cap and Senior 2027 shirt smiling in the evening sun"></figure><p class="caps">Portraits</p><h2>Golden hour, explained</h2><p>Why most sessions start about ninety minutes before sunset, and why you'll love it!</p><span class="more">Read the guide</span></a>
     </div>
   </div>
+</section>
+
+<section class="page" data-route="guide-expect" hidden>
+  <article class="band wrap article">
+    <a class="back caps" href="#journal">&larr; The Journal</a>
+    <p class="caps" style="color:var(--soft);margin-top:24px">All sessions</p>
+    <h1>What to expect during your session</h1>
+    <figure class="shot" data-file="IMG_5932.jpg" data-r="3/2" data-t="4" style="margin-bottom:34px"><img style="object-position:50% 28%" alt="Emma smiling with her camera at golden hour"></figure>
+    <p>Your session should feel exciting, not stressful! Here's a little peek at what to expect when we work together.</p>
+    <ul>
+      <li>Book ahead of time! Many sessions fill up during the summer and fall months!</li>
+      <li>Talk to me about your vision for the session. If you're unsure, no worries! I will help you decide exactly what you want to encapsulate!</li>
+      <li>Expect a fun, easygoing experience! I will help you find the poses most comfortable for you and your session. I love to incorporate candids into my sessions, so just let loose!</li>
+      <li>Bring a friend or family member with you! If it makes you feel more comfortable, I'm all for it!</li>
+      <li>Your gallery will be ready two to three weeks after your session!</li>
+    </ul>
+    <p style="margin-top:32px"><a class="btn" href="#contact">Book your session!</a></p>
+  </article>
 </section>
 
 <section class="page" data-route="guide-wear" hidden>
@@ -876,7 +895,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #6E5546;outline-offset
   });
 
   // ---- pages
-  const ROUTES = { home: '', portfolio: 'Portfolio', sessions: 'Sessions', about: 'About', journal: 'Journal', contact: 'Contact', 'guide-wear': 'What to wear', 'guide-seniors': 'Senior session checklist', 'guide-light': 'Golden hour, explained' };
+  const ROUTES = { home: '', portfolio: 'Portfolio', sessions: 'Sessions', about: 'About', journal: 'Journal', contact: 'Contact', 'guide-expect': 'What to expect', 'guide-wear': 'What to wear', 'guide-seniors': 'Senior session checklist', 'guide-light': 'Golden hour, explained' };
   const header = $('#top'), menuBtn = $('#menuBtn');
   const closeMenu = () => { header.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); };
   const show = () => {
